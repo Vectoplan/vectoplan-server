@@ -1,0 +1,71 @@
+{
+  "adapter_id": "allplan-project-archive",
+  "artifact_filename": "converted.cadbridge",
+  "artifact_media_type": "application/vnd.cadbridge.model+zip",
+  "artifact_sha256": "d563d44a0da3ce9b1b61b913e78fc8d49867d6d78317de3f429a305ea609d117",
+  "artifact_size_bytes": 7673,
+  "artifact_storage_filename": "converted.cadbridge",
+  "created_at": "2026-09-12T07:45:00.871596Z",
+  "error": null,
+  "fidelity": {
+    "crossPlatform": "inventory_only",
+    "geometryCoverage": 0.0,
+    "nativeRoundTrip": "original_restore",
+    "nativeSourcePreservation": "lossless_embedded",
+    "semanticCoverage": 0.0,
+    "targetExport": {
+      "reportedLossCount": 0,
+      "status": "completed"
+    }
+  },
+  "job_id": "conv_5a3671ede09a4f3fb4ccfd828a60071e",
+  "losses": [
+    {
+      "domain": "geometry",
+      "reason": "proprietary_ndw_npl",
+      "recoverableFromNativePayload": true,
+      "status": "not_extracted"
+    },
+    {
+      "domain": "bim_semantics",
+      "reason": "native_worker_not_connected",
+      "recoverableFromNativePayload": true,
+      "status": "not_extracted"
+    }
+  ],
+  "model_id": "model_a3dca4a58d585e71af4a05bfdd4cdd53",
+  "model_schema_version": "cad-bridge-model/0.1",
+  "preserve_native": true,
+  "provenance": [
+    {
+      "activity": "import",
+      "adapterId": "allplan-project-archive",
+      "adapterVersion": "0.1.0",
+      "sourceSha256": "84d6add81ec03aedda0c50fc5458ca43a9114581f5a2c9faf85fb951795812d0"
+    },
+    {
+      "activity": "export",
+      "adapterId": "cad-bridge-package",
+      "adapterVersion": "0.1.0",
+      "artifactSha256": "d563d44a0da3ce9b1b61b913e78fc8d49867d6d78317de3f429a305ea609d117",
+      "targetFormat": "cad-bridge"
+    }
+  ],
+  "source_adapter_version": "0.1.0",
+  "source_filename": "sample.prj.zip",
+  "source_format": "allplan-prj-zip",
+  "source_sha256": "84d6add81ec03aedda0c50fc5458ca43a9114581f5a2c9faf85fb951795812d0",
+  "source_size_bytes": 3555,
+  "status": "succeeded",
+  "target_adapter_id": "cad-bridge-package",
+  "target_adapter_version": "0.1.0",
+  "target_format": "cad-bridge",
+  "updated_at": "2026-09-12T07:45:00.918822Z",
+  "warnings": [
+    {
+      "code": "allplan_native_worker_required",
+      "message": "NDW/NPL geometry and BIM objects require the official Allplan runtime adapter",
+      "severity": "warning"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "readOnly": true,
+  "project": "chk_prj_prj_da09805bc6e54b29816c8cd6_6931567e1657",
+  "world": "world_spawn",
+  "parentIds": [
+    "planning_build_area_mto3xfkl_jf48j1",
+    "planning_build_area_mto41zqa_ff92np",
+    "planning_build_area_mto4qfdv_gomn9e",
+    "planning_build_area_mto6h8ig_fnkcrm",
+    "planning_build_area_mto6gn4a_c8e275"
+  ],
+  "parentFootprintBounds": {
+    "planning_build_area_mto6gn4a_c8e275": [
+      -27.959798,
+      -81.9223227,
+      -5.2155355,
+      -53.4343146
+    ],
+    "planning_build_area_mto41zqa_ff92np": [
+      -61.288969699999996,
+      -66.1774313,
+      13.6758589,
+      -34.8793352
+    ],
+    "planning_build_area_mto3xfkl_jf48j1": [
+      -61.288969699999996,
+      -66.1774313,
+      13.6758589,
+      -34.8793352
+    ],
+    "planning_build_area_mto6h8ig_fnkcrm": [
+      -25.6385781,
+      -81.9223227,
+      -5.2155355,
+      -63.284458199999996
+    ],
+    "planning_build_area_mto4qfdv_gomn9e": [
+      -61.288969699999996,
+      -66.1774313,
+      13.6758589,
+      -34.8793352
+    ]
+  },
+  "historicalFootprintCount": 13,
+  "generatedObjectCount": 140,
+  "scopedCommandCount": 14,
+  "incompleteCommandIds": [],
+  "terrainBeforeBuildingRecords": 0,
+  "candidateCellCount": 0,
+  "provenHoleCount": 0,
+  "plan": [],
+  "excluded": [],
+  "repairExecuted": false
+}

@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "geodata-real-profile.v1",
+  "chunks": 96,
+  "readOnly": true,
+  "rounds": [
+    {
+      "reason": "cold-real96",
+      "visibleChunks": 96,
+      "repetitions": 1,
+      "totalMs": 123.77279999999996,
+      "maxMs": 123.77279999999996,
+      "averageMs": 123.77279999999996,
+      "firstChildUnchanged": true,
+      "stats": {
+        "buildingCount": 2,
+        "buildingTriangleCount": 324,
+        "invalidBuildingCount": 0,
+        "overlayCount": 2,
+        "tileCount": 47,
+        "sourceLineCount": 40,
+        "renderedSegmentCount": 1683,
+        "surfaceCellCount": 13568,
+        "objectCount": 3
+      }
+    },
+    {
+      "reason": "unchanged-real96",
+      "visibleChunks": 96,
+      "repetitions": 20,
+      "totalMs": 0.7864000000000715,
+      "maxMs": 0.08249999999998181,
+      "averageMs": 0.039320000000003574,
+      "firstChildUnchanged": true,
+      "stats": {
+        "buildingCount": 2,
+        "buildingTriangleCount": 324,
+        "invalidBuildingCount": 0,
+        "overlayCount": 2,
+        "tileCount": 47,
+        "sourceLineCount": 40,
+        "renderedSegmentCount": 1683,
+        "surfaceCellCount": 13568,
+        "objectCount": 3
+      }
+    },
+    {
+      "reason": "one-in-memory-revision",
+      "visibleChunks": 96,
+      "repetitions": 1,
+      "totalMs": 15.028900000000021,
+      "maxMs": 15.028900000000021,
+      "averageMs": 15.028900000000021,
+      "firstChildUnchanged": true,
+      "stats": {
+        "buildingCount": 2,
+        "buildingTriangleCount": 324,
+        "invalidBuildingCount": 0,
+        "overlayCount": 2,
+        "tileCount": 47,
+        "sourceLineCount": 40,
+        "renderedSegmentCount": 1683,
+        "surfaceCellCount": 13568,
+        "objectCount": 3
+      }
+    },
+    {
+      "reason": "visible-half",
+      "visibleChunks": 48,
+      "repetitions": 1,
+      "totalMs": 5.5815000000000055,
+      "maxMs": 5.5815000000000055,
+      "averageMs": 5.5815000000000055,
+      "firstChildUnchanged": true,
+      "stats": {
+        "buildingCount": 0,
+        "buildingTriangleCount": 0,
+        "invalidBuildingCount": 0,
+        "overlayCount": 1,
+        "tileCount": 24,
+        "sourceLineCount": 18,
+        "renderedSegmentCount": 739,
+        "surfaceCellCount": 7424,
+        "objectCount": 1
+      }
+    },
+    {
+      "reason": "visible-restored",
+      "visibleChunks": 96,
+      "repetitions": 1,
+      "totalMs": 10.695600000000013,
+      "maxMs": 10.695600000000013,
+      "averageMs": 10.695600000000013,
+      "firstChildUnchanged": true,
+      "stats": {
+        "buildingCount": 2,
+        "buildingTriangleCount": 324,
+        "invalidBuildingCount": 0,
+        "overlayCount": 2,
+        "tileCount": 47,
+        "sourceLineCount": 40,
+        "renderedSegmentCount": 1683,
+        "surfaceCellCount": 13568,
+        "objectCount": 3
+      }
+    },
+    {
+      "reason": "unchanged-restored",
+      "visibleChunks": 96,
+      "repetitions": 20,
+      "totalMs": 0.5484999999996489,
+      "maxMs": 0.08749999999997726,
+      "averageMs": 0.027424999999982446,
+      "firstChildUnchanged": true,
+      "stats": {
+        "buildingCount": 2,
+        "buildingTriangleCount": 324,
+        "invalidBuildingCount": 0,
+        "overlayCount": 2,
+        "tileCount": 47,
+        "sourceLineCount": 40,
+        "renderedSegmentCount": 1683,
+        "surfaceCellCount": 13568,
+        "objectCount": 3
+      }
+    }
+  ]
+}

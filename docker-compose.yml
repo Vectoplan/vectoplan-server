@@ -154,6 +154,7 @@ x-vectoplan-filecloud-environment: &vectoplan-filecloud-environment
 
 x-vectoplan-editor-environment: &vectoplan-editor-environment
   <<: *vectoplan-python-environment
+  OPENLAYER_PUBLIC_URL: "${OPENLAYER_PUBLIC_URL:-http://localhost:5190}"
 
   SERVICE_NAME: "vectoplan-editor"
   APP_NAME: "vectoplan-editor"
@@ -256,10 +257,10 @@ x-vectoplan-editor-environment: &vectoplan-editor-environment
   VECTOPLAN_EDITOR_CHUNKS_ENABLED: "${VECTOPLAN_EDITOR_CHUNKS_ENABLED:-true}"
   VECTOPLAN_EDITOR_CHUNKS_EMPTY_WORLD: "${VECTOPLAN_EDITOR_CHUNKS_EMPTY_WORLD:-false}"
   VECTOPLAN_EDITOR_CHUNKS_CHUNK_SIZE: "${VECTOPLAN_EDITOR_CHUNKS_CHUNK_SIZE:-16}"
-  VECTOPLAN_EDITOR_CHUNKS_VIEW_DISTANCE: "${VECTOPLAN_EDITOR_CHUNKS_VIEW_DISTANCE:-14}"
+  VECTOPLAN_EDITOR_CHUNKS_VIEW_DISTANCE: "${VECTOPLAN_EDITOR_CHUNKS_VIEW_DISTANCE:-28}"
   VECTOPLAN_EDITOR_CHUNKS_PRELOAD_RADIUS: "${VECTOPLAN_EDITOR_CHUNKS_PRELOAD_RADIUS:-2}"
-  VECTOPLAN_EDITOR_CHUNKS_UNLOAD_DISTANCE: "${VECTOPLAN_EDITOR_CHUNKS_UNLOAD_DISTANCE:-19}"
-  VECTOPLAN_EDITOR_CHUNKS_MAX_LOADED_CHUNKS: "${VECTOPLAN_EDITOR_CHUNKS_MAX_LOADED_CHUNKS:-2048}"
+  VECTOPLAN_EDITOR_CHUNKS_UNLOAD_DISTANCE: "${VECTOPLAN_EDITOR_CHUNKS_UNLOAD_DISTANCE:-33}"
+  VECTOPLAN_EDITOR_CHUNKS_MAX_LOADED_CHUNKS: "${VECTOPLAN_EDITOR_CHUNKS_MAX_LOADED_CHUNKS:-8192}"
   VECTOPLAN_EDITOR_CHUNK_SERVICE_MAX_BATCH_CHUNKS: "${VECTOPLAN_EDITOR_CHUNK_SERVICE_MAX_BATCH_CHUNKS:-256}"
   VECTOPLAN_EDITOR_CHUNKS_LOAD_AROUND_PLAYER: "${VECTOPLAN_EDITOR_CHUNKS_LOAD_AROUND_PLAYER:-true}"
   VECTOPLAN_EDITOR_CHUNKS_DEBUG_DRAW_CHUNK_BOUNDS: "${VECTOPLAN_EDITOR_CHUNKS_DEBUG_DRAW_CHUNK_BOUNDS:-false}"
@@ -298,6 +299,7 @@ x-vectoplan-cad-environment: &vectoplan-cad-environment
   VECTOPLAN_CAD_CORE_PUBLIC_URL: "${VECTOPLAN_CAD_CORE_PUBLIC_URL:-http://localhost:5106}"
   VECTOPLAN_CAD_CORE_SERVICE_API_KEY: "${VECTOPLAN_CORE_INTERNAL_API_KEY:-dev-vectoplan-core-service-key-change-me}"
   VECTOPLAN_CAD_CORE_TIMEOUT_SECONDS: "${VECTOPLAN_CAD_CORE_TIMEOUT_SECONDS:-45}"
+  VECTOPLAN_CAD_OPENLAYER_PUBLIC_URL: "${VECTOPLAN_CAD_OPENLAYER_PUBLIC_URL:-${OPENLAYER_PUBLIC_URL:-http://localhost:5190}}"
   VECTOPLAN_CAD_LIBRARY_INTERNAL_URL: "${VECTOPLAN_CAD_LIBRARY_INTERNAL_URL:-http://vectoplan-library:5000}"
   VECTOPLAN_CAD_LIBRARY_PUBLIC_URL: "${VECTOPLAN_LIBRARY_PUBLIC_URL:-http://localhost:5101}"
   VECTOPLAN_CAD_LIBRARY_INVENTORY_PATH: "${VECTOPLAN_CAD_LIBRARY_INVENTORY_PATH:-/api/v1/vplib/creative-library/inventory}"
@@ -381,6 +383,9 @@ x-vectoplan-core-environment: &vectoplan-core-environment
   VECTOPLAN_CORE_INTERNAL_API_KEY: "${VECTOPLAN_CORE_INTERNAL_API_KEY:-dev-vectoplan-core-service-key-change-me}"
   VECTOPLAN_CORE_MAX_DISCOVERED_CHUNKS: "${VECTOPLAN_CORE_MAX_DISCOVERED_CHUNKS:-2048}"
   VECTOPLAN_CORE_CHUNK_BATCH_SIZE: "${VECTOPLAN_CORE_CHUNK_BATCH_SIZE:-128}"
+  VECTOPLAN_CORE_MAP_CACHE_MARGIN_METERS: "${VECTOPLAN_CORE_MAP_CACHE_MARGIN_METERS:-600}"
+  VECTOPLAN_CORE_MAP_CACHE_MAX_TILES: "${VECTOPLAN_CORE_MAP_CACHE_MAX_TILES:-5000}"
+  VECTOPLAN_CORE_MAP_CACHE_DOWNLOAD_INTERVAL_MS: "${VECTOPLAN_CORE_MAP_CACHE_DOWNLOAD_INTERVAL_MS:-250}"
   VECTOPLAN_CORE_REQUIRE_INTERNAL_AUTH: "${VECTOPLAN_CORE_REQUIRE_INTERNAL_AUTH:-true}"
   VECTOPLAN_CORE_DEFAULT_CELL_SIZE_MM: "${VECTOPLAN_CORE_DEFAULT_CELL_SIZE_MM:-1000}"
   VECTOPLAN_CORE_MAX_PROJECTION_ELEMENTS: "${VECTOPLAN_CORE_MAX_PROJECTION_ELEMENTS:-100000}"
@@ -1795,6 +1800,26 @@ services:
         aliases:
           - vectoplan-core-init
 
+  vectoplan-converter:
+    <<: *vectoplan-service-defaults
+    build:
+      context: ./services/vectoplan-converter
+      dockerfile: Dockerfile
+      target: runtime
+    environment:
+      VECTOPLAN_CONVERTER_CONFIG: production
+      VECTOPLAN_CONVERTER_REQUIRE_API_KEY: "true"
+      VECTOPLAN_CONVERTER_API_KEY: "${VECTOPLAN_CONVERTER_API_KEY:-dev-vectoplan-converter-key-change-me}"
+      VECTOPLAN_CONVERTER_STORAGE_ROOT: /var/lib/vectoplan-converter
+    expose:
+      - "5000"
+    volumes:
+      - vectoplan-converter-storage:/var/lib/vectoplan-converter
+    networks:
+      vectoplan-net:
+        aliases:
+          - vectoplan-converter
+
   vectoplan-core:
     <<: *vectoplan-service-defaults
     build:
@@ -1804,6 +1829,8 @@ services:
     working_dir: /opt/vectoplan/services/vectoplan-core
     environment:
       <<: *vectoplan-core-environment
+      VECTOPLAN_CORE_CONVERTER_INTERNAL_URL: http://vectoplan-converter:5000
+      VECTOPLAN_CORE_CONVERTER_API_KEY: "${VECTOPLAN_CONVERTER_API_KEY:-dev-vectoplan-converter-key-change-me}"
     depends_on:
       vectoplan-core-db:
         condition: service_healthy
@@ -1836,6 +1863,26 @@ services:
         aliases:
           - vectoplan-core
           - server-core
+
+  vectoplan-map-cache-worker:
+    <<: *vectoplan-service-defaults
+    build:
+      context: ./services/vectoplan-core
+      dockerfile: Dockerfile
+      target: runtime
+    working_dir: /opt/vectoplan/services/vectoplan-core
+    environment:
+      <<: *vectoplan-core-environment
+    command: ["python", "scripts/map_cache_worker.py"]
+    depends_on:
+      vectoplan-core:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+    volumes:
+      - vectoplan-core-storage:/var/lib/vectoplan-core/storage
+    networks:
+      - vectoplan-net
 
   vectoplan-app-db:
     <<: *vectoplan-service-defaults
@@ -2012,6 +2059,8 @@ services:
       HOST: "0.0.0.0"
       OPENLAYER_PORT: "8090"
       LOG_LEVEL: "${OPENLAYER_LOG_LEVEL:-INFO}"
+      VECTOPLAN_CORE_INTERNAL_URL: "http://vectoplan-core:5000"
+      VECTOPLAN_CORE_INTERNAL_API_KEY: "${VECTOPLAN_CORE_INTERNAL_API_KEY:-dev-vectoplan-core-service-key-change-me}"
 
       OPENLAYER_PUBLIC_URL: "${OPENLAYER_PUBLIC_URL:-http://localhost:5190}"
       OPENLAYER_PUBLIC_BASE_URL: "${OPENLAYER_PUBLIC_BASE_URL:-http://localhost:5190}"
@@ -2072,6 +2121,7 @@ services:
           - server-openlayer
 
 volumes:
+  vectoplan-converter-storage:
   vectoplan-language-data:
   vectoplan-library-postgres-data:
   vectoplan-filecloud-postgres-data:

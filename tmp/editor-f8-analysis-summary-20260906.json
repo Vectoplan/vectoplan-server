@@ -1,0 +1,232 @@
+[
+  {
+    "id": "perf_144db56999804677",
+    "receivedAt": "2026-09-06T07:07:06Z",
+    "fps": 15.17,
+    "frames": 228,
+    "frameP95": 200,
+    "maxFrame": 280.1,
+    "phases": {
+      "cameraPhysicsMs": 0.679,
+      "targetingMs": 3.496,
+      "environmentMs": 1.894,
+      "avatarsHudMs": 0.329,
+      "renderSubmitMs": 9.938,
+      "storeStreamMs": 2.18,
+      "cpuTotalMs": 18.517
+    },
+    "tools": [
+      "inactive"
+    ],
+    "firstWorld": {
+      "loadedChunks": 685,
+      "renderedChunks": 453,
+      "meshes": 1577,
+      "pendingChunkMeshes": 331,
+      "shadowCasters": 156
+    },
+    "lastWorld": {
+      "loadedChunks": 787,
+      "renderedChunks": 509,
+      "meshes": 1724,
+      "pendingChunkMeshes": 354,
+      "shadowCasters": 267
+    },
+    "draws": {
+      "mean": 973.37,
+      "max": 1774
+    },
+    "gpu": {
+      "samples": 155,
+      "mean": 18.96,
+      "p95": 33.28,
+      "max": 152.01
+    },
+    "input": {
+      "count": 101,
+      "handlerP95": 0.3,
+      "longestEvent": 208
+    },
+    "heap": [
+      362153800,
+      527750331
+    ],
+    "longTasks": {
+      "count": 96,
+      "total": 7893,
+      "measuredFrameCpu": 0,
+      "rows": []
+    }
+  },
+  {
+    "id": "perf_a6f381ae2aa74262",
+    "receivedAt": "2026-09-06T07:07:29Z",
+    "fps": 21.2,
+    "frames": 318,
+    "frameP95": 93.4,
+    "maxFrame": 426.6,
+    "phases": {
+      "cameraPhysicsMs": 0.321,
+      "targetingMs": 6.569,
+      "environmentMs": 1.456,
+      "avatarsHudMs": 3.581,
+      "renderSubmitMs": 13.405,
+      "storeStreamMs": 1.805,
+      "cpuTotalMs": 27.142
+    },
+    "tools": [
+      "storey"
+    ],
+    "firstWorld": {
+      "loadedChunks": 918,
+      "renderedChunks": 581,
+      "meshes": 1889,
+      "pendingChunkMeshes": 333,
+      "shadowCasters": 366
+    },
+    "lastWorld": {
+      "loadedChunks": 987,
+      "renderedChunks": 736,
+      "meshes": 2274,
+      "pendingChunkMeshes": 352,
+      "shadowCasters": 412
+    },
+    "draws": {
+      "mean": 1212.52,
+      "max": 1344
+    },
+    "gpu": {
+      "samples": 198,
+      "mean": 26.54,
+      "p95": 47.66,
+      "max": 408.72
+    },
+    "input": {
+      "count": 366,
+      "handlerP95": 0.1,
+      "longestEvent": 368
+    },
+    "heap": [
+      770288255,
+      584489945
+    ],
+    "longTasks": {
+      "count": 22,
+      "total": 2138,
+      "measuredFrameCpu": 465.1,
+      "rows": []
+    }
+  },
+  {
+    "id": "perf_eec18e0c2876419b",
+    "receivedAt": "2026-09-06T07:09:02Z",
+    "fps": 6.88,
+    "frames": 105,
+    "frameP95": 493.4,
+    "maxFrame": 893.6,
+    "phases": {
+      "cameraPhysicsMs": 0.535,
+      "targetingMs": 5.762,
+      "environmentMs": 1.284,
+      "avatarsHudMs": 1.206,
+      "renderSubmitMs": 23.512,
+      "storeStreamMs": 7.736,
+      "cpuTotalMs": 40.039
+    },
+    "tools": [
+      "inactive"
+    ],
+    "firstWorld": {
+      "loadedChunks": 1269,
+      "renderedChunks": 1217,
+      "meshes": 3480,
+      "pendingChunkMeshes": 93,
+      "shadowCasters": 405
+    },
+    "lastWorld": {
+      "loadedChunks": 1297,
+      "renderedChunks": 1228,
+      "meshes": 3517,
+      "pendingChunkMeshes": 139,
+      "shadowCasters": 417
+    },
+    "draws": {
+      "mean": 2540.59,
+      "max": 2947
+    },
+    "gpu": {
+      "samples": 36,
+      "mean": 83.51,
+      "p95": 377.22,
+      "max": 409.48
+    },
+    "input": {
+      "count": 260,
+      "handlerP95": 0.2,
+      "longestEvent": 896
+    },
+    "heap": [
+      753754716,
+      889073239
+    ],
+    "longTasks": {
+      "count": 15,
+      "total": 4212,
+      "measuredFrameCpu": 80.9,
+      "rows": [
+        {
+          "start": 194617.4,
+          "duration": 455,
+          "cpuInTask": 0,
+          "measured": [
+            "chunk-mesh:registry-scan:6.5"
+          ]
+        },
+        {
+          "start": 199579,
+          "duration": 444,
+          "cpuInTask": 0,
+          "measured": [
+            "chunk-mesh:registry-scan:5.1",
+            "chunk-mesh:registry-scan:5.4",
+            "chunk-mesh:prepare-worker-request:3"
+          ]
+        },
+        {
+          "start": 200935.9,
+          "duration": 457,
+          "cpuInTask": 0,
+          "measured": [
+            "chunk-mesh:registry-scan:5.2",
+            "chunk-mesh:registry-scan:5.1"
+          ]
+        },
+        {
+          "start": 201657.8,
+          "duration": 406,
+          "cpuInTask": 0,
+          "measured": []
+        },
+        {
+          "start": 202651.6,
+          "duration": 439,
+          "cpuInTask": 0,
+          "measured": [
+            "chunk-mesh:registry-scan:5.2",
+            "chunk-mesh:registry-scan:5.7"
+          ]
+        },
+        {
+          "start": 206362.6,
+          "duration": 434,
+          "cpuInTask": 0,
+          "measured": [
+            "chunk-mesh:registry-scan:5.3",
+            "chunk-mesh:registry-scan:5.5",
+            "chunk-mesh:prepare-worker-request:1.3"
+          ]
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "initialSeconds": 5.545928954000374,
+  "replacementSeconds": 9.376068441000825,
+  "rollbackOnly": true,
+  "liveObjects": 23,
+  "chunks": 10,
+  "affectedCells": 9762,
+  "eventCount": 145
+}

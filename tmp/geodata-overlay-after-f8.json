@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "geodata-real-profile.v1",
+  "chunks": 96,
+  "readOnly": true,
+  "rounds": [
+    {
+      "reason": "cold-real96",
+      "visibleChunks": 96,
+      "repetitions": 1,
+      "totalMs": 106.52139999999997,
+      "maxMs": 106.52139999999997,
+      "averageMs": 106.52139999999997,
+      "geometriesReused": 0,
+      "geometriesCreated": 5,
+      "geometriesRetired": 0,
+      "stats": {
+        "buildingCount": 2,
+        "buildingTriangleCount": 324,
+        "invalidBuildingCount": 0,
+        "overlayCount": 2,
+        "tileCount": 47,
+        "sourceLineCount": 40,
+        "renderedSegmentCount": 1683,
+        "surfaceCellCount": 13568,
+        "objectCount": 3
+      }
+    },
+    {
+      "reason": "unchanged-real96",
+      "visibleChunks": 96,
+      "repetitions": 20,
+      "totalMs": 0.8074999999998909,
+      "maxMs": 0.087600000000009,
+      "averageMs": 0.04037499999999454,
+      "geometriesReused": 5,
+      "geometriesCreated": 0,
+      "geometriesRetired": 0,
+      "stats": {
+        "buildingCount": 2,
+        "buildingTriangleCount": 324,
+        "invalidBuildingCount": 0,
+        "overlayCount": 2,
+        "tileCount": 47,
+        "sourceLineCount": 40,
+        "renderedSegmentCount": 1683,
+        "surfaceCellCount": 13568,
+        "objectCount": 3
+      }
+    },
+    {
+      "reason": "one-in-memory-revision",
+      "visibleChunks": 96,
+      "repetitions": 1,
+      "totalMs": 2.49369999999999,
+      "maxMs": 2.49369999999999,
+      "averageMs": 2.49369999999999,
+      "geometriesReused": 5,
+      "geometriesCreated": 0,
+      "geometriesRetired": 0,
+      "stats": {
+        "buildingCount": 2,
+        "buildingTriangleCount": 324,
+        "invalidBuildingCount": 0,
+        "overlayCount": 2,
+        "tileCount": 47,
+        "sourceLineCount": 40,
+        "renderedSegmentCount": 1683,
+        "surfaceCellCount": 13568,
+        "objectCount": 3
+      }
+    },
+    {
+      "reason": "visible-half",
+      "visibleChunks": 48,
+      "repetitions": 1,
+      "totalMs": 3.7375999999999863,
+      "maxMs": 3.7375999999999863,
+      "averageMs": 3.7375999999999863,
+      "geometriesReused": 0,
+      "geometriesCreated": 1,
+      "geometriesRetired": 5,
+      "stats": {
+        "buildingCount": 0,
+        "buildingTriangleCount": 0,
+        "invalidBuildingCount": 0,
+        "overlayCount": 1,
+        "tileCount": 24,
+        "sourceLineCount": 18,
+        "renderedSegmentCount": 739,
+        "surfaceCellCount": 7424,
+        "objectCount": 1
+      }
+    },
+    {
+      "reason": "visible-restored",
+      "visibleChunks": 96,
+      "repetitions": 1,
+      "totalMs": 11.34269999999998,
+      "maxMs": 11.34269999999998,
+      "averageMs": 11.34269999999998,
+      "geometriesReused": 0,
+      "geometriesCreated": 5,
+      "geometriesRetired": 1,
+      "stats": {
+        "buildingCount": 2,
+        "buildingTriangleCount": 324,
+        "invalidBuildingCount": 0,
+        "overlayCount": 2,
+        "tileCount": 47,
+        "sourceLineCount": 40,
+        "renderedSegmentCount": 1683,
+        "surfaceCellCount": 13568,
+        "objectCount": 3
+      }
+    },
+    {
+      "reason": "unchanged-restored",
+      "visibleChunks": 96,
+      "repetitions": 20,
+      "totalMs": 0.46109999999998763,
+      "maxMs": 0.08800000000002228,
+      "averageMs": 0.02305499999999938,
+      "geometriesReused": 5,
+      "geometriesCreated": 0,
+      "geometriesRetired": 0,
+      "stats": {
+        "buildingCount": 2,
+        "buildingTriangleCount": 324,
+        "invalidBuildingCount": 0,
+        "overlayCount": 2,
+        "tileCount": 47,
+        "sourceLineCount": 40,
+        "renderedSegmentCount": 1683,
+        "surfaceCellCount": 13568,
+        "objectCount": 3
+      }
+    }
+  ]
+}

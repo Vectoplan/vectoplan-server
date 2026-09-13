@@ -1,0 +1,22 @@
+{
+  "designProvider": "openfreemap",
+  "fallback": {
+    "attribution": {
+      "label": "\u00a9 OpenStreetMap-Mitwirkende",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "id": "osm",
+    "maxZoom": 19,
+    "tileUrl": "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+  },
+  "ok": true,
+  "provider": {
+    "attribution": {
+      "label": "\u00a9 OpenStreetMap-Mitwirkende",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "id": "osm",
+    "maxZoom": 19,
+    "tileUrl": "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+  }
+}

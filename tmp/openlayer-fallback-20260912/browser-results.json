@@ -1,0 +1,306 @@
+[
+  {
+    "scenario": "no-token",
+    "status": {
+      "notices": [],
+      "attribution": "›OpenFreeMap © OpenMapTiles Data from OpenStreetMap",
+      "center": [
+        13.405,
+        52.52000000000001
+      ],
+      "zoom": 17,
+      "baseLayers": [
+        {
+          "role": "base-openfreemap",
+          "visible": true
+        },
+        {
+          "role": "base-osm",
+          "visible": false
+        }
+      ]
+    },
+    "tileResponses": [
+      {
+        "url": "http://127.0.0.1:5191/static/js/main.js?v=20260912-openfreemap-1",
+        "status": 200
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/ol-mapbox-style@12.4.0/dist/olms.js",
+        "status": 200
+      },
+      {
+        "url": "https://tiles.openfreemap.org/styles/positron",
+        "status": 200
+      },
+      {
+        "url": "https://tiles.openfreemap.org/planet",
+        "status": 200
+      },
+      {
+        "url": "https://tiles.openfreemap.org/sprites/ofm_f384/ofm.json",
+        "status": 200
+      },
+      {
+        "url": "https://tiles.openfreemap.org/sprites/ofm_f384/ofm.png",
+        "status": 200
+      },
+      {
+        "url": "https://tiles.openfreemap.org/planet/20260906_080001_pt/14/8801/5372.pbf",
+        "status": 200
+      },
+      {
+        "url": "https://tiles.openfreemap.org/planet/20260906_080001_pt/14/8802/5373.pbf",
+        "status": 200
+      },
+      {
+        "url": "https://tiles.openfreemap.org/planet/20260906_080001_pt/14/8801/5373.pbf",
+        "status": 200
+      },
+      {
+        "url": "https://tiles.openfreemap.org/planet/20260906_080001_pt/14/8802/5372.pbf",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "scenario": "mapbox-unavailable",
+    "status": {
+      "notices": [],
+      "attribution": "›OpenFreeMap © OpenMapTiles Data from OpenStreetMap",
+      "center": [
+        13.405,
+        52.52000000000001
+      ],
+      "zoom": 17,
+      "baseLayers": [
+        {
+          "role": "base-mapbox",
+          "visible": false
+        },
+        {
+          "role": "base-openfreemap",
+          "visible": true
+        },
+        {
+          "role": "base-osm",
+          "visible": false
+        }
+      ]
+    },
+    "tileResponses": [
+      {
+        "url": "http://127.0.0.1:5191/static/js/main.js?v=20260912-openfreemap-1",
+        "status": 200
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/ol-mapbox-style@12.4.0/dist/olms.js",
+        "status": 200
+      },
+      {
+        "url": "https://tiles.openfreemap.org/styles/positron",
+        "status": 200
+      },
+      {
+        "url": "https://tiles.openfreemap.org/planet",
+        "status": 200
+      },
+      {
+        "url": "https://tiles.openfreemap.org/sprites/ofm_f384/ofm.json",
+        "status": 200
+      },
+      {
+        "url": "https://tiles.openfreemap.org/sprites/ofm_f384/ofm.png",
+        "status": 200
+      },
+      {
+        "url": "https://tiles.openfreemap.org/planet/20260906_080001_pt/14/8802/5372.pbf",
+        "status": 200
+      },
+      {
+        "url": "https://tiles.openfreemap.org/planet/20260906_080001_pt/14/8802/5373.pbf",
+        "status": 200
+      },
+      {
+        "url": "https://tiles.openfreemap.org/planet/20260906_080001_pt/14/8801/5373.pbf",
+        "status": 200
+      },
+      {
+        "url": "https://tiles.openfreemap.org/planet/20260906_080001_pt/14/8801/5372.pbf",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "scenario": "style-unavailable",
+    "status": {
+      "notices": [],
+      "attribution": "›© OpenStreetMap contributors.",
+      "center": [
+        13.405,
+        52.52000000000001
+      ],
+      "zoom": 17,
+      "baseLayers": [
+        {
+          "role": "base-mapbox",
+          "visible": false
+        },
+        {
+          "role": "base-openfreemap",
+          "visible": false
+        },
+        {
+          "role": "base-osm",
+          "visible": true
+        }
+      ]
+    },
+    "tileResponses": [
+      {
+        "url": "http://127.0.0.1:5191/static/js/main.js?v=20260912-openfreemap-1",
+        "status": 200
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/ol-mapbox-style@12.4.0/dist/olms.js",
+        "status": 200
+      },
+      {
+        "url": "https://tiles.openfreemap.org/styles/positron",
+        "status": 503
+      }
+    ]
+  },
+  {
+    "scenario": "tiles-unavailable",
+    "status": {
+      "notices": [],
+      "attribution": "›© OpenStreetMap contributors.",
+      "center": [
+        13.405,
+        52.52000000000001
+      ],
+      "zoom": 17,
+      "baseLayers": [
+        {
+          "role": "base-mapbox",
+          "visible": false
+        },
+        {
+          "role": "base-openfreemap",
+          "visible": false
+        },
+        {
+          "role": "base-osm",
+          "visible": true
+        }
+      ]
+    },
+    "tileResponses": [
+      {
+        "url": "http://127.0.0.1:5191/static/js/main.js?v=20260912-openfreemap-1",
+        "status": 200
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/ol-mapbox-style@12.4.0/dist/olms.js",
+        "status": 200
+      },
+      {
+        "url": "https://tiles.openfreemap.org/styles/positron",
+        "status": 200
+      },
+      {
+        "url": "https://tiles.openfreemap.org/planet",
+        "status": 200
+      },
+      {
+        "url": "https://tiles.openfreemap.org/sprites/ofm_f384/ofm.json",
+        "status": 200
+      },
+      {
+        "url": "https://tiles.openfreemap.org/sprites/ofm_f384/ofm.png",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "scenario": "mapbox-healthy",
+    "status": {
+      "notices": [],
+      "attribution": "›© Mapbox © OpenStreetMap",
+      "center": [
+        13.405,
+        52.52000000000001
+      ],
+      "zoom": 17,
+      "baseLayers": [
+        {
+          "role": "base-mapbox",
+          "visible": true
+        },
+        {
+          "role": "base-openfreemap",
+          "visible": false
+        },
+        {
+          "role": "base-osm",
+          "visible": false
+        }
+      ]
+    },
+    "tileResponses": [
+      {
+        "url": "http://127.0.0.1:5191/static/js/main.js?v=20260912-openfreemap-1",
+        "status": 200
+      },
+      {
+        "url": "https://api.mapbox.com/styles/v1/mapbox/light-v11/tiles/512/16/35208/21492?access_token=pk.browser-test-not-a-real-token",
+        "status": 200
+      },
+      {
+        "url": "https://api.mapbox.com/styles/v1/mapbox/light-v11/tiles/512/16/35207/21493?access_token=pk.browser-test-not-a-real-token",
+        "status": 200
+      },
+      {
+        "url": "https://api.mapbox.com/styles/v1/mapbox/light-v11/tiles/512/16/35208/21493?access_token=pk.browser-test-not-a-real-token",
+        "status": 200
+      },
+      {
+        "url": "https://api.mapbox.com/styles/v1/mapbox/light-v11/tiles/512/16/35207/21492?access_token=pk.browser-test-not-a-real-token",
+        "status": 200
+      },
+      {
+        "url": "https://api.mapbox.com/styles/v1/mapbox/light-v11/tiles/512/16/35209/21492?access_token=pk.browser-test-not-a-real-token",
+        "status": 200
+      },
+      {
+        "url": "https://api.mapbox.com/styles/v1/mapbox/light-v11/tiles/512/16/35209/21493?access_token=pk.browser-test-not-a-real-token",
+        "status": 200
+      },
+      {
+        "url": "https://api.mapbox.com/styles/v1/mapbox/light-v11/tiles/512/16/35208/21491?access_token=pk.browser-test-not-a-real-token",
+        "status": 200
+      },
+      {
+        "url": "https://api.mapbox.com/styles/v1/mapbox/light-v11/tiles/512/16/35207/21491?access_token=pk.browser-test-not-a-real-token",
+        "status": 200
+      },
+      {
+        "url": "https://api.mapbox.com/styles/v1/mapbox/light-v11/tiles/512/16/35209/21491?access_token=pk.browser-test-not-a-real-token",
+        "status": 200
+      },
+      {
+        "url": "https://api.mapbox.com/styles/v1/mapbox/light-v11/tiles/512/16/35206/21492?access_token=pk.browser-test-not-a-real-token",
+        "status": 200
+      },
+      {
+        "url": "https://api.mapbox.com/styles/v1/mapbox/light-v11/tiles/512/16/35206/21493?access_token=pk.browser-test-not-a-real-token",
+        "status": 200
+      },
+      {
+        "url": "https://api.mapbox.com/styles/v1/mapbox/light-v11/tiles/512/16/35206/21491?access_token=pk.browser-test-not-a-real-token",
+        "status": 200
+      }
+    ]
+  }
+]
