@@ -1,5 +1,8 @@
 # API
 
+[Projektdateien und Versionsverlauf](docs/PROJEKTDATEIEN.md) beschreibt die
+Ablage in Filecloud und die Anbindung neuer Dienste und Dokumenttypen.
+
 ## Start und vollständiger lokaler Daten-Reset
 
 Der vollständige Root-Start startet zuerst den Geo-Stack aus
@@ -44,6 +47,7 @@ Die aktuelle System-, Service-, Betriebs- und Migrationsdokumentation liegt in
 - [Construction Recognition](services/vectoplan-core/docs/CONSTRUCTION_RECOGNITION.md)
 - [Portal, Workspace-Reiter und Veröffentlichungen](services/vectoplan-app/README.md)
 - [Projektgebundene Dateien und Berechtigungen](services/vectoplan-filecloud/README.md)
+- [CAD-Visualisierung, Render-Worker und Betrieb](services/vectoplan-visualization/README.md)
 
 ## Earth-Geländepipeline
 

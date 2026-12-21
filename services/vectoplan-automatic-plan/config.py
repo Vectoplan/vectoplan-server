@@ -1,0 +1,3 @@
+class Config:
+    MAX_CONTENT_LENGTH=98304
+    JSON_SORT_KEYS=False
