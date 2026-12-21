@@ -1,6 +1,9 @@
 [submodule "services/vectoplan-app"]
 	path = services/vectoplan-app
 	url = https://github.com/Vectoplan/vectoplan-app.git
+[submodule "services/vectoplan-automatic-plan"]
+	path = services/vectoplan-automatic-plan
+	url = https://github.com/Vectoplan/vectoplan-automatic-plan.git
 [submodule "services/vectoplan-cad"]
 	path = services/vectoplan-cad
 	url = https://github.com/Vectoplan/vectoplan-cad.git
@@ -31,9 +34,21 @@
 [submodule "services/vectoplan-lv"]
 	path = services/vectoplan-lv
 	url = https://github.com/Vectoplan/vectoplan-lv.git
+[submodule "services/vectoplan-mail"]
+	path = services/vectoplan-mail
+	url = https://github.com/Vectoplan/vectoplan-mail.git
 [submodule "services/vectoplan-openLayer"]
 	path = services/vectoplan-openLayer
 	url = https://github.com/Vectoplan/vectoplan-openLayer.git
+[submodule "services/vectoplan-qs"]
+	path = services/vectoplan-qs
+	url = https://github.com/Vectoplan/vectoplan-qs.git
+[submodule "services/vectoplan-schall"]
+	path = services/vectoplan-schall
+	url = https://github.com/Vectoplan/vectoplan-schall.git
 [submodule "services/vectoplan-statik"]
 	path = services/vectoplan-statik
 	url = https://github.com/Vectoplan/vectoplan-statik.git
+[submodule "services/vectoplan-visualization"]
+	path = services/vectoplan-visualization
+	url = https://github.com/Vectoplan/vectoplan-visualization.git

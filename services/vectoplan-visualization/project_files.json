@@ -1,7 +1,0 @@
-{
-  "documents": {
-    "photo": {"system":"cad3d","label":"Visualisierung · Foto","extensions":[".png"]},
-    "film": {"system":"cad3d","label":"Visualisierung · Film","extensions":[".mp4"]},
-    "pano": {"system":"cad3d","label":"Visualisierung · Panorama","extensions":[".png"]}
-  }
-}

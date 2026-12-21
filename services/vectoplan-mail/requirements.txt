@@ -1,7 +1,0 @@
-Flask>=3.0,<4
-Flask-SQLAlchemy>=3.1,<4
-SQLAlchemy>=2.0,<3
-psycopg[binary]>=3.1,<4
-gunicorn>=22,<24
-cryptography>=44,<49
-aiosmtpd>=1.4.6,<2
