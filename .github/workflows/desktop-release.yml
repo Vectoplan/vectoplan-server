@@ -9,7 +9,12 @@ permissions:
   contents: write
 
 jobs:
+  validate-editor-deployment:
+    uses: ./.github/workflows/editor-deployment-contract.yml
+    permissions:
+      contents: read
   bundle:
+    needs: validate-editor-deployment
     runs-on: ubuntu-latest
     steps:
       - name: Check out server and all submodules

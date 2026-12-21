@@ -1,0 +1,92 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#162f47;--muted:#445f77;--rule:#d3e0eb;--blue:#075daa;--surface:#f3f5f8}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.35 "Segoe UI",system-ui,sans-serif}
+main{height:100dvh;display:flex;flex-direction:column;min-width:0;padding:0 16px 16px}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
+h1,h2{font-size:18px}h3{font-size:16px;line-height:1.35}
+.flex,.actions,.tools,#sources,.strip{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.small,small,label{color:var(--muted);font-size:14px}
+button,input,select,textarea,.link{color:var(--ink);font:inherit;border:1px solid #bdcfe0;border-radius:5px;background:white;padding:5px 10px;max-width:100%;min-width:0;min-height:34px}
+button,.link{cursor:pointer;font-size:14px;font-weight:500;white-space:normal;text-decoration:none}
+button:hover,.link:hover{background:#edf6ff;border-color:#76a4ce}
+button:disabled{opacity:.55;cursor:default}
+.primary{color:white;background:#0666b7;border-color:#065496;font-weight:600}
+.primary:hover{background:#104889}
+:focus-visible{outline:2px solid #116cad;outline-offset:-2px}
+nav{display:flex;flex:none;justify-content:safe center;margin:0 -16px;background:white;border-bottom:1px solid var(--rule);overflow-x:auto}
+nav button{background:transparent;padding:11px 15px 9px;color:var(--muted);font-size:16px;white-space:nowrap;flex:none;border:none;border-bottom:2px solid transparent;border-radius:0}
+nav button[aria-pressed=true]{color:var(--blue);font-weight:650;border-color:#086bfa}
+.tools{flex:none;padding:10px 0}
+.tools .actions{margin-left:auto}
+#sources[hidden],.tools [hidden]{display:none}
+#sources label{display:flex;align-items:center;gap:7px;min-width:0}
+#lv,#trade{font-size:14px;max-width:min(330px,28vw)}
+#query{width:clamp(170px,21vw,330px)}
+#output{flex:1;min-height:0;overflow:auto;background:white;border:1px solid var(--rule);border-radius:7px}
+.strip{min-height:47px;gap:8px 16px;padding:10px 16px;border-bottom:1px solid var(--rule)}
+.strip small:last-child{margin-left:auto}
+.strip small strong{font-size:16px;color:#075e81}
+.subbar{padding:9px 13px;border-bottom:1px solid var(--rule);gap:10px}
+.row{display:grid;grid-template-columns: minmax(0,1.7fr) minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr) 205px;align-items:stretch;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+.row>*{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;gap:4px;padding:8px 12px;border-right:1px solid var(--rule)}
+.row>:last-child{border:0}
+.row>.actions,.row>.flex{flex-direction:row;align-items:center;justify-content:flex-end;gap:6px}
+.row>.flex{justify-content:flex-start}
+.row:not(.head):hover{background:#f5faff}
+.row button,.row a{min-height:28px;padding:4px 8px;font-size:13px;color:var(--blue)}
+.head{font-size:14px;font-weight:650;background:#eaf1f7;color:#304e69}
+.head>:last-child{align-items:flex-end}
+.group{background:#d5e9f6;display:flex;align-items:center;gap:12px;padding:9px 13px;border-bottom:1px solid #bdcfe0}
+.group h2{font-size:16px}
+.group small{margin-left:auto}
+.records .row,.catalog .row{grid-template-columns:minmax(0,2fr) minmax(0,1.1fr) minmax(0,1fr) minmax(120px,auto)}
+.records .row{grid-template-columns:minmax(0,1.8fr) minmax(0,1.2fr) minmax(0,.8fr) 115px}
+.catalog .row{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,.85fr) 224px}
+.catalog div a{white-space:nowrap}
+.unassigned{grid-template-columns:115px minmax(0,1.9fr) minmax(0,1fr) minmax(180px,.8fr)}
+.unassigned>:last-child{align-items:flex-end}
+.row.amounts>.amount{align-items:flex-end}
+.amount{font-variant-numeric:tabular-nums;font-weight:650}
+.badge{display:inline-block;border-radius:4px;padding:3px 7px;color:#405b73;background:#edf3f9;font-size:13px;font-weight:600}
+[data-value="Freigegeben"]{color:#116146;background:#dcf6e8}
+[data-value="Abgelehnt"]{color:#8f1e2c;background:#ffeaef}
+[data-value="Eingereicht"],[data-value="Mit Auflagen"],.warn{color:#86510a;background:#fff2d6}
+.warn{padding:6px 9px;border-radius:4px}
+#notice:not(:empty),.error:not(:empty){padding:9px 12px;margin:0 0 9px;border-radius:5px;background:#fff2db;color:#794505}
+details{width:100%;font-size:14px}summary{cursor:pointer;color:var(--blue);font-weight:500}details p{padding:5px 0}
+.empty{text-align:center;padding:24px;color:var(--muted)}
+dialog{padding:18px;border:1px solid var(--rule);border-radius:8px;background:white;color:var(--ink);width:min(810px,96%);max-height:92dvh;box-shadow:0 20px 75px #112e502b}
+dialog::backdrop{background:#142c485c}
+dialog>.flex:first-child{margin-bottom:14px}
+dialog label{display:grid;gap:4px;margin:9px 0;font-weight:600;min-width:0}
+dialog label input,dialog label select,label textarea{width:100%;font-size:15px;font-weight:400}
+dialog input[type=checkbox]{min-height:0;width:16px;height:16px;margin:0}
+textarea{min-height:155px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:0 12px}
+dialog .actions,.error:not(:empty){margin-top:15px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:45vh;overflow:auto;background:#f5f8fb;padding:12px;font:inherit}
+.timeline{padding:12px 0;border-top:1px solid var(--rule)}
+.timeline p{margin:6px 0;white-space:pre-wrap}
+a{color:var(--blue)}
+@media(max-width:950px){
+  body{font-size:14px}
+  .row,.catalog .row,.records .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:6px}
+  .row>*{border:0;padding:4px 7px}
+  .row>.actions,.row.amounts>.amount,.unassigned>:last-child{align-items:flex-start;justify-content:flex-start}
+  .head{display:none}.row.amounts>.actions{grid-column:1/-1}
+  #trade,#lv{max-width:min(54vw,300px)}
+}
+@media(max-width:650px){
+  main{padding:0 7px 7px}nav{margin:0 -7px}
+  nav button{padding:10px 8px;font-size:14px}
+  #sources,.tools .actions{width:100%;gap:5px}
+  #sources label{display:grid;flex:1;gap:3px;font-size:12px}
+  #trade,#lv{width:100%;max-width:100%}
+  .tools{padding:6px 0;gap:5px}#query{flex:1;width:90px}
+  .strip{gap:4px 10px;padding:9px}.strip small:last-child{margin-left:0}
+  .grid{grid-template-columns:minmax(0,1fr);gap:6px}
+  dialog{padding:13px}.row button,button,.link{min-height:34px}
+  .catalog .row>div:first-child,.catalog .row .actions{grid-column:1/-1}
+}

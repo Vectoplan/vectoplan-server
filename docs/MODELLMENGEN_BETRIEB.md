@@ -1,0 +1,68 @@
+# Modellmengen und Kostenbibliothek im LV
+
+Stand 20. Dezember 2026 · [Fachkonzept und Referenzrechnung](MODELLMENGEN_UND_LV.md)
+
+## Ein LV oder zwei getrennte Kalkulationen
+
+In **LV → LV & Kalkulation** startet ein leeres Projekt mit der Musterauswahl. In bestehenden Projekten öffnet **+ LV** die Einrichtung eines weiteren Entwurfs. Bei **Baukosten und Planung** entstehen in einem Vorgang zwei getrennte LVs. Das erste dient der Kostenberechnung des Gebäudes, das zweite dem eigenen Angebot für Planung und Überwachung. Eigene Stunden und Honorare im zweiten LV kalkulieren. Beide Entwürfe haben getrennte Positionen, Preise und Zuschläge. Über die Auswahl links im Tabellenkopf zwischen ihnen wechseln.
+
+Das gespeicherte CAD-Gebäudeprofil steuert den Vorschlag. Das [Hochbau-Muster](../services/vectoplan-lv/src/lvs/templates/hochbau-neubau.json) enthält 13 Titel mit Vorbemerkungen und 113 Positionen mit Leistungstexten. Die ursprünglichen Kennungen wie 10 für Gerüstarbeiten werden intern für die Zuordnung verwendet. Im Entwurf werden die vorhandenen Titel ab 01 und die Positionen je Titel ab 0010 in Zehnerschritten nummeriert. Das gilt auch beim Modellabgleich, beim Verschieben und beim Löschen. Das Muster für ein öffentliches Planungshonorar sowie die Brücken- und Straßenmuster sind [Platzhalter](../services/vectoplan-lv/src/lvs/templates/index.json). Für die eigene Planung steht ein [Grundmuster](../services/vectoplan-lv/src/lvs/templates/planung-basis.json) mit vier Titeln und acht Leistungen in Stunden bereit. Mengen und Stundensätze kalkuliert das Büro selbst. Die Auswahl erscheint auch beim Öffnen eines bereits angelegten leeren Planungs-LV. Alternativ ein eigenes JSON-Muster laden oder **Leeres LV · selbst aufbauen** wählen.
+
+Unter **+ LV → Eigenes Muster laden · JSON** lässt sich auch die aktuelle Gliederung mit Kurz- und Langtexten, Hinweisen, Einheiten und Ordnungszahlen als JSON herunterladen. Preise und Mengen bleiben außen vor. Vor Weitergabe auf Projektnamen prüfen. **Alle Musterpositionen und Hinweise übernehmen** ist auch beim Ermitteln der Mengen aus dem 3D-Modell vorausgewählt. Nur für eine reine Gliederung abwählen.
+
+## Texte bearbeiten
+
+Ein Klick auf die Vorbemerkung öffnet den Langtext des Titels. Hinweise sind eigene Zeilen. Markierte Bereiche lassen sich fett, kursiv, unterstrichen und durchgestrichen darstellen. Das LV speichert die Formatierung automatisch. Die LV- und Angebots-PDFs übernehmen die Formatierung der gespeicherten Langtexte. Abweichende Texte nur für die Druckausgabe sowie GAEB verwenden Klartext.
+
+## Musterpreise und Hinweise
+
+Die Basis-EP stammen aus dem Musterangebot vom 27.05.2021. Sie sind beim Einrichten des Hochbau-LV abwählbar. Mengen bleiben leer, bis sie manuell erfasst oder aus dem Modell übernommen werden. Zeilen ohne Menge gehen mit keinem Betrag in die Summe ein. Die Bauleistungsversicherung steht im Original ausdrücklich mit 0,00 €.
+
+Bei neuen Modellpositionen werden nur für hinterlegte Kombinationen aus Gewerk, Bauteilart, Dicke und Einheit historische Preise vorgeschlagen. Material und Ausführung vor Abgabe prüfen. Bei 16 cm Bodenaufbau wird beispielsweise der Vergleichspreis ohne Fußbodenheizung verwendet. Der Treppenpreis je Steigung wird keiner ganzen Treppe zugewiesen. Gleiches gilt für eine Dacheindeckung je Dach und eine Dachfläche in Quadratmetern.
+
+Die Vorbemerkung steht unter dem Titel und lässt sich über den Titel bearbeiten. Sechs weitere Hinweise zu Wärmebilanzierung, Versicherungen, Geländeverlauf und Listenpreisdifferenzen sind eigene Textzeilen ohne Ordnungszahl. Beide bleiben bei ausgeschalteten Langtexten sichtbar und erscheinen auch in der PDF-Ausgabe. Anschreiben und Schlussbemerkungen lassen sich für die jeweilige Ausgabe anpassen.
+
+Beim bestätigten Modellabgleich werden ältere Hochbauentwürfe mit reinen Text- und Preisvorgaben einmalig um die fehlenden Musterzeilen ergänzt. Bestehende Projektmengen und Preise bleiben erhalten. Bereits eingerichtete Gliederungen, eigene Muster und das separate Planungs-LV bleiben unverändert.
+
+## Vom Bauteil zur Position
+
+1. Zeichnung speichern und im Baukosten-LV **Modellmengen übernehmen** öffnen. Gleiche Bauteile erscheinen gruppiert. Türen werden in Stück gezählt, Fenster mit hinterlegter Länge standardmäßig in Metern ermittelt und Wände nach Seite und Dicke getrennt. Über den Pfeil einzelne Beiträge öffnen. **CAD** markiert die Auswahl im passenden Geschoss.
+2. Unter **Material / Variante · LV-Ziel** die vorgeschlagene Zuordnung prüfen. Ein Titel erzeugt eine eigene Position je Gruppe. Alternativ eine freie Position mit passender Einheit wählen. Eine Änderung der ganzen Gruppe gilt auch für neue Bauteile desselben Profils. Filter und Einzelzeilen ermöglichen Ausnahmen. Importierte Bauteile ohne sichere Zuordnung bleiben zur manuellen Auswahl offen. Für die Bauphase **Ausschließen** werden keine Mengen übernommen.
+3. Die erste Zuordnung mit **Mengen übernehmen** bestätigen. **Automatisch abgleichen** ist für neue Verknüpfungen vorausgewählt. Beim Öffnen, bei der Rückkehr aus CAD und alle 20 Sekunden prüft das sichtbare Baukosten-LV den gespeicherten Modellstand. Während einer Eingabe wird die Anzeige erst nach der Bearbeitung aktualisiert. **Automatik aus** kennzeichnet pausierte Verknüpfungen. Zum Pausieren oder Fortsetzen den Haken ändern und erneut übernehmen. Bei **Prüfen** den angezeigten Hinweis und die Zuordnungen kontrollieren. Der **Mengennachweis** ist auch direkt an der Position erreichbar. Ein Doppelklick auf die Mengenspalte öffnet die zugehörigen Bauteile.
+4. Preisansätze, Lohnzeit und Material rechts in der **Urkalkulation** bearbeiten. Der Abgleich lässt den gesetzten Basis-EP und projektbezogene Kostenänderungen bestehen. Die Angebotsberechnung verteilt BGK und wendet AGK, Wagnis und Gewinn auf Basispreis plus BGK an.
+5. Mit **Entf** auf einer ausgewählten Zeile das Löschen anfordern. Bei Titeln umfasst die Bestätigung alle untergeordneten Zeilen. Gebuchte und angefragte Positionen sind geschützt. Beim Löschen verknüpfter Zeilen pausiert die Automatik. Die zugehörigen Bauteile bleiben ausgeschlossen, bis ihre Bauphase wieder gewählt wird.
+
+## Vorgaben in vectoplan-library
+
+Die [Zuordnungen](../services/vectoplan-library/routes/lv_targets.json) verknüpfen die Objektfamilie oder die erste passende Regel für Bauteilart und Material mit der Titelnummer. Eine Variante kann über `lv.target` und eine passende Leistung über `lvTarget` ein konkreteres Ziel vorgeben. Die Ordnungszahl ist unabhängig von der Kostengruppe. Die optionalen Titel 15 für Türen und 16 für Fenster entstehen erst bei Übernahme. Bei eigenen Mustern die Position im Projekt festlegen. Die gespeicherten Library-Vorgaben und die manuelle Projektzuordnung bleiben getrennt.
+
+## Mengen und Kalkulation
+
+| Anwendungsfall | Ermittlung |
+|---|---|
+| Mauerwerk | Länge der gespeicherten Bezugslinie × Höhe abzüglich der Vereinigungsfläche der beschnittenen rechteckigen Öffnungen. Volumen aus Nettofläche × Dicke. |
+| Vertragliche Abzugsgrenze | Aus der Bruttofläche nur die Öffnungen abziehen, deren einzelne beschnittene Fläche die gewählte Grenze überschreitet. Überschneidungen einmal berücksichtigen. |
+| Material und Lohn | Ansatz wahlweise je LV-Einheit, nach physischem Maß oder aus Nettofläche × Schichtdicke. Den physischen Gesamtbedarf einschließlich Zugabe durch die LV-Menge teilen. |
+| Mehrschichtige Ausführung | Für Putz, Dämmung und weitere Schichten getrennte Leistungen mit eigenem Leistungsumfang je Seite oder Schicht anlegen. Alternativ mehrere Kostenzeilen in derselben Leistung verwenden. |
+| Automatischer Grundriss | Etagen und Abweichungen einzeln auswerten. Eingangstüren im EG, ggf. Treppenhausfenster darüber. Räume, Flure, Geschossplatten, oberste Decke, Treppen und Schächte haben eigene Beiträge. Der Gebäudehüllkörper zählt nicht zusätzlich. |
+| Dach, freier Körper, Import | Auswertbare Parametrik oder geschlossene, konsistent orientierte Netze verwenden. Bestätigungsbedürftige Formen und Referenzen prüfen. Wo kein verlässliches Maß vorliegt, bleibt ggf. nur die Stückzahl. |
+
+Die Mengen werden pro Gruppe auf drei Nachkommastellen, die Ansätze und Einheitspreise auf vier gerundet. Der berechnete Ressourcenbedarf geht vom gespeicherten bzw. gerundeten Ansatz aus. Das kann zu Rundungsdifferenzen führen. Die gewählte Abzugsgrenze ist eine konfigurierbare Regel. Vertragsvorgaben für die jeweilige Leistung fachlich prüfen.
+
+## Betrieb und Berechtigungen
+
+- Die [App](../services/vectoplan-app/services/workspace_embed_service.py) signiert Projekt, Kontobereich, Bearbeitungsrolle und Ablaufzeit für vier Stunden. Bei fehlendem Konto dienen Eigentümer und zuletzt Projekt als getrennte Ersatzbereiche. Öffentliche und Demo-Sitzungen erhalten keine Freigabe. Die Modellfunktionen benötigen Bearbeitungsrechte. Veröffentlichen und projektübergreifende Vergleiche benötigen Verwaltungsrechte. Die Freigabe betrifft die neuen Funktionen. Die bestehenden LV-Schnittstellen behalten ihr bisheriges Berechtigungsmodell.
+- [Core](../services/vectoplan-core/routes/construction.py) liefert den gespeicherten Modellstand über `GET /api/v1/projects/by-app/<id>/quantities`. Er umfasst CAD-Revision, Welt, Chunk-Fingerabdruck und verfügbare CAD-Bridge-Importe. Die Vorschau erzeugt keine Projektdatei. [Library](../services/vectoplan-library/routes/work_catalog.py) hält die Fassungen unter `/api/v1/cost-books/<tenant>`. Beide Zugriffe laufen serverseitig.
+- [LV](../services/vectoplan-lv/src/library/link.py) speichert die verwendeten Modell- und Preisstände, Beiträge und Zuordnungen je Entwurf. Die Vorschau wird vor der Übernahme erneut geprüft. Bei zwischenzeitlichen Änderungen die Modellmengen aktualisieren. Der Abgleich schreibt in manuelle EUR-Entwürfe. Vertrags- und Abrechnungsstände, importierte LV-Versionen und manuelle Mengen, Rechenwege, Anfragen oder Buchungen sind geschützt. Entfallene reine Modellpositionen bleiben mit Menge null nachvollziehbar. Bei widersprüchlicher Herkunft oder geänderten Projektansätzen am entfallenden Bauteil ist eine Prüfung erforderlich.
+- Der [Hintergrundabgleich](../services/vectoplan-lv/src/library/worker.py) prüft aktivierte Verbindungen mit einer PostgreSQL-Sperre. Standardintervall in Compose sind 60 Sekunden. Ein vollständiger Durchlauf kann länger dauern. Ein identischer Stand wird mit HTTP 304 erkannt. Der Auftrag nutzt den bestätigten Preisstand. Zentral geänderte Preise überschreiben die Ansätze in der Urkalkulation nicht automatisch. Bei fehlender Verbindung bleibt der letzte Stand erhalten. Änderungen an LV und Kalkulation nutzen die bestehende [Filecloud-Warteschlange](PROJEKTDATEIEN.md). Hintergrundaufträge hinterlegen die Übergabe für den nächsten autorisierten Abruf.
+- Beim Rollout die gemeinsame Konfiguration für App, Core, Chunk, CAD, Editor, Library und LV aus [docker-compose.yml](../docker-compose.yml) verwenden. Den vorhandenen `VECTOPLAN_CORE_INTERNAL_API_KEY` aus der geschützten Umgebung setzen. Den Entwicklungsstandard vor dem produktiven Einsatz ersetzen. Die Compose-Datei übergibt den Wert auch als `VECTOPLAN_MODEL_KEY` an LV und Library. Die internen URLs müssen die zugehörigen Dienste im gleichen Stack erreichen.
+- Beim Start über `intranet_runtime.py` leitet die Laufzeit aus dem Installationsgeheimnis einen eigenen `VECTOPLAN_MODEL_KEY` für App, LV und Library ab. Der LV-Zugriff auf Core verwendet separat `VECTOPLAN_LV_CORE_API_KEY`. Bei einem Update die Images neu bauen, die Migrationen ausführen und die betroffenen Dienste mit der aktuellen Konfiguration starten. Im bereits geöffneten Projekt die Seite neu laden.
+- Nach Datenbanksicherung die neuen Builds und Migrationen zusammen ausrollen. Der Compose-Dienst `vectoplan-lv-init` führt `python -m flask --app app:create_app db upgrade` vor dem LV-Start aus. Für Library das bestehende Upgrade im Startprozess verwenden. Zielstände dieses Änderungssatzes sind `96e124da8731` im LV und `4f7bd989ce71` in Library. In getrennt erzeugten Laufzeitverzeichnissen zuerst die Quellen und die Umgebung aktualisieren. Den Pilotlauf in einem neuen Entwurfs-LV durchführen.
+
+## Prüfungen und Grenzen
+
+Mit den Testabhängigkeiten der beteiligten Dienste aus dem Serververzeichnis `python scripts/test_model_quantities.py` ausführen. Das Skript nutzt temporäre HTTP-Server auf der lokalen Schnittstelle und SQLite im Speicher. Es prüft die App-Signatur, CAD-Befehle, Chunk-Aufbereitung, Core-Mengen, das Library-Preisbuch, die LV-Übernahme, Zuschläge, X83, X84 und sechs PDF-Varianten. Die Chunk-Netzantwort wird aus Testdaten aufgebaut. Testpreise bleiben auf diesen Lauf beschränkt.
+
+Der Referenzfall ergibt 27 m², 6,48 m³, 13,5 Lohnstunden und 53 €/m² direkte Kosten. Bei manuell gesetzten 60 €/m², 162 € BGK, 3 % Wagnis und 7 % Gewinn entstehen 72,60 €/m² und 1.960,20 € netto.
+
+Die aktuelle Auswertung rechnet einen geänderten Stand vollständig neu. Sie ersetzt keine geometrische Verschneidung beliebiger Eckstöße, keinen allgemeinen Importprüfer und keine automatische Wiedererkennung nach Aufteilung oder kompletter Neugenerierung eines Bauteils. Bei automatisch erzeugten Grundrissen enthalten die Schlüssel Geschoss und Teilindex. Nach einer Umplanung die Zuordnungen kontrollieren. Die Anzeige im 3D-Editor ist für das gemeinsame CAD-Modell und seine Grundrisse eingerichtet. Reine Chunk-Objekte und importierte Einzelnetze haben dort keine allgemeine Auswahlfunktion. Die Standardvarianten werden aus dem ausgelieferten Library-Paket gelesen. Ein historisches Fremdpaket ohne gespeicherte Materialangabe muss fachlich zugeordnet werden.

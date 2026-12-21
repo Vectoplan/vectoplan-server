@@ -1,0 +1,15 @@
+import os
+
+
+class Config:
+    SQLALCHEMY_DATABASE_URI = os.getenv("VECTOPLAN_MAIL_DATABASE_URL", "sqlite:///mail.sqlite")
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+    SQLALCHEMY_ENGINE_OPTIONS = {"pool_pre_ping": True}
+    MAX_CONTENT_LENGTH = 10 * 1024 * 1024
+    MAIL_SECRET = os.getenv("VECTOPLAN_MAIL_SECRET", "")
+    MAIL_ENCRYPTION_KEY = os.getenv("VECTOPLAN_MAIL_ENCRYPTION_KEY", "")
+    MAIL_DOMAIN = os.getenv("VECTOPLAN_MAIL_DOMAIN", "vectoplan.test").lower()
+    MAIL_RELAY_HOST = os.getenv("VECTOPLAN_MAIL_RELAY_HOST", "")
+    MAIL_RELAY_USER = os.getenv("VECTOPLAN_MAIL_RELAY_USER", "")
+    MAIL_RELAY_PASSWORD = os.getenv("VECTOPLAN_MAIL_RELAY_PASSWORD", "")
+    MAIL_RELAY_PORT = int(os.getenv("VECTOPLAN_MAIL_RELAY_PORT", "587"))

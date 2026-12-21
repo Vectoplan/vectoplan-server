@@ -1,0 +1,22 @@
+name: Editor deployment contract
+
+on:
+  pull_request:
+  push:
+    branches: ['**']
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          submodules: false
+      - run: python -m unittest discover -s tests -p test_editor_deployment.py -v

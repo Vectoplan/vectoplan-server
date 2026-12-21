@@ -10,7 +10,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  validate-editor-deployment:
+    uses: ./.github/workflows/editor-deployment-contract.yml
+    permissions:
+      contents: read
   publish-lock:
+    needs: validate-editor-deployment
     runs-on: ubuntu-24.04
     permissions:
       contents: write

@@ -118,6 +118,7 @@ x-vectoplan-filecloud-postgres-environment: &vectoplan-filecloud-postgres-enviro
   PGDATA: "/var/lib/postgresql/data/pgdata"
 
 x-vectoplan-filecloud-environment: &vectoplan-filecloud-environment
+  VECTOPLAN_QS_SECRET: "${VECTOPLAN_QS_SECRET:-}"
   <<: *vectoplan-python-environment
 
   SERVICE_NAME: "vectoplan-filecloud"
@@ -131,6 +132,13 @@ x-vectoplan-filecloud-environment: &vectoplan-filecloud-environment
   VECTOPLAN_FILECLOUD_ORCHESTRATOR_API_KEY: "${VECTOPLAN_FILECLOUD_ORCHESTRATOR_API_KEY:-}"
   VECTOPLAN_FILECLOUD_PUBLIC_URL: "${VECTOPLAN_FILECLOUD_PUBLIC_URL:-http://localhost:5107}"
   VECTOPLAN_FILECLOUD_WEBDAV_ENABLED: "${VECTOPLAN_FILECLOUD_WEBDAV_ENABLED:-true}"
+  VECTOPLAN_FILECLOUD_STORAGE_ROOT: "/ablage"
+  VECTOPLAN_FILECLOUD_STORAGE_HOSTS: "${VECTOPLAN_FILECLOUD_STORAGE_HOSTS:-}"
+  VECTOPLAN_FILECLOUD_STORAGE_ADMINS: "${VECTOPLAN_FILECLOUD_STORAGE_ADMINS:-}"
+  VECTOPLAN_FILECLOUD_STORAGE_LOCAL_ACCOUNT: "${VECTOPLAN_FILECLOUD_STORAGE_LOCAL_ACCOUNT:-}"
+  VECTOPLAN_FILECLOUD_STORAGE_KEY: "${VECTOPLAN_FILECLOUD_STORAGE_KEY:-}"
+  VECTOPLAN_FILECLOUD_STORAGE_INTERVAL: "${VECTOPLAN_FILECLOUD_STORAGE_INTERVAL:-10}"
+  VECTOPLAN_FILECLOUD_SECRET_KEY: "${VECTOPLAN_FILECLOUD_SECRET_KEY:-}"
   VECTOPLAN_FILECLOUD_AUTH_REQUIRED: "${VECTOPLAN_FILECLOUD_AUTH_REQUIRED:-true}"
   VECTOPLAN_FILECLOUD_PROJECT_ACCESS_REQUIRED: "${VECTOPLAN_FILECLOUD_PROJECT_ACCESS_REQUIRED:-true}"
   VECTOPLAN_AUTH_BASE_URL: "${VECTOPLAN_FILECLOUD_AUTH_BASE_URL:-http://host.docker.internal:5000}"
@@ -154,6 +162,7 @@ x-vectoplan-filecloud-environment: &vectoplan-filecloud-environment
 
 x-vectoplan-editor-environment: &vectoplan-editor-environment
   <<: *vectoplan-python-environment
+  OPENLAYER_PUBLIC_URL: "${OPENLAYER_PUBLIC_URL:-http://localhost:5190}"
 
   SERVICE_NAME: "vectoplan-editor"
   APP_NAME: "vectoplan-editor"
@@ -196,6 +205,7 @@ x-vectoplan-editor-environment: &vectoplan-editor-environment
   VECTOPLAN_EDITOR_WORLD_SOURCE_KIND: "${VECTOPLAN_EDITOR_WORLD_SOURCE_KIND:-chunk-service}"
 
   VECTOPLAN_EDITOR_LIBRARY_SERVICE_INTERNAL_URL: "${VECTOPLAN_EDITOR_LIBRARY_SERVICE_INTERNAL_URL:-http://vectoplan-library:5000}"
+  VECTOPLAN_LIBRARY_PUBLIC_BASE_URL: "${VECTOPLAN_LIBRARY_PUBLIC_BASE_URL:-${VECTOPLAN_LIBRARY_PUBLIC_URL:-http://localhost:5101}}"
   VECTOPLAN_EDITOR_CAD_SERVICE_INTERNAL_URL: "${VECTOPLAN_EDITOR_CAD_SERVICE_INTERNAL_URL:-http://vectoplan-cad:5000}"
   VECTOPLAN_EDITOR_CHUNK_SERVICE_INTERNAL_URL: "${VECTOPLAN_EDITOR_CHUNK_SERVICE_INTERNAL_URL:-http://vectoplan-chunk:5000}"
 
@@ -256,10 +266,10 @@ x-vectoplan-editor-environment: &vectoplan-editor-environment
   VECTOPLAN_EDITOR_CHUNKS_ENABLED: "${VECTOPLAN_EDITOR_CHUNKS_ENABLED:-true}"
   VECTOPLAN_EDITOR_CHUNKS_EMPTY_WORLD: "${VECTOPLAN_EDITOR_CHUNKS_EMPTY_WORLD:-false}"
   VECTOPLAN_EDITOR_CHUNKS_CHUNK_SIZE: "${VECTOPLAN_EDITOR_CHUNKS_CHUNK_SIZE:-16}"
-  VECTOPLAN_EDITOR_CHUNKS_VIEW_DISTANCE: "${VECTOPLAN_EDITOR_CHUNKS_VIEW_DISTANCE:-7}"
+  VECTOPLAN_EDITOR_CHUNKS_VIEW_DISTANCE: "${VECTOPLAN_EDITOR_CHUNKS_VIEW_DISTANCE:-28}"
   VECTOPLAN_EDITOR_CHUNKS_PRELOAD_RADIUS: "${VECTOPLAN_EDITOR_CHUNKS_PRELOAD_RADIUS:-2}"
-  VECTOPLAN_EDITOR_CHUNKS_UNLOAD_DISTANCE: "${VECTOPLAN_EDITOR_CHUNKS_UNLOAD_DISTANCE:-14}"
-  VECTOPLAN_EDITOR_CHUNKS_MAX_LOADED_CHUNKS: "${VECTOPLAN_EDITOR_CHUNKS_MAX_LOADED_CHUNKS:-512}"
+  VECTOPLAN_EDITOR_CHUNKS_UNLOAD_DISTANCE: "${VECTOPLAN_EDITOR_CHUNKS_UNLOAD_DISTANCE:-33}"
+  VECTOPLAN_EDITOR_CHUNKS_MAX_LOADED_CHUNKS: "${VECTOPLAN_EDITOR_CHUNKS_MAX_LOADED_CHUNKS:-8192}"
   VECTOPLAN_EDITOR_CHUNK_SERVICE_MAX_BATCH_CHUNKS: "${VECTOPLAN_EDITOR_CHUNK_SERVICE_MAX_BATCH_CHUNKS:-256}"
   VECTOPLAN_EDITOR_CHUNKS_LOAD_AROUND_PLAYER: "${VECTOPLAN_EDITOR_CHUNKS_LOAD_AROUND_PLAYER:-true}"
   VECTOPLAN_EDITOR_CHUNKS_DEBUG_DRAW_CHUNK_BOUNDS: "${VECTOPLAN_EDITOR_CHUNKS_DEBUG_DRAW_CHUNK_BOUNDS:-false}"
@@ -298,6 +308,7 @@ x-vectoplan-cad-environment: &vectoplan-cad-environment
   VECTOPLAN_CAD_CORE_PUBLIC_URL: "${VECTOPLAN_CAD_CORE_PUBLIC_URL:-http://localhost:5106}"
   VECTOPLAN_CAD_CORE_SERVICE_API_KEY: "${VECTOPLAN_CORE_INTERNAL_API_KEY:-dev-vectoplan-core-service-key-change-me}"
   VECTOPLAN_CAD_CORE_TIMEOUT_SECONDS: "${VECTOPLAN_CAD_CORE_TIMEOUT_SECONDS:-45}"
+  VECTOPLAN_CAD_OPENLAYER_PUBLIC_URL: "${VECTOPLAN_CAD_OPENLAYER_PUBLIC_URL:-${OPENLAYER_PUBLIC_URL:-http://localhost:5190}}"
   VECTOPLAN_CAD_LIBRARY_INTERNAL_URL: "${VECTOPLAN_CAD_LIBRARY_INTERNAL_URL:-http://vectoplan-library:5000}"
   VECTOPLAN_CAD_LIBRARY_PUBLIC_URL: "${VECTOPLAN_LIBRARY_PUBLIC_URL:-http://localhost:5101}"
   VECTOPLAN_CAD_LIBRARY_INVENTORY_PATH: "${VECTOPLAN_CAD_LIBRARY_INVENTORY_PATH:-/api/v1/vplib/creative-library/inventory}"
@@ -381,6 +392,9 @@ x-vectoplan-core-environment: &vectoplan-core-environment
   VECTOPLAN_CORE_INTERNAL_API_KEY: "${VECTOPLAN_CORE_INTERNAL_API_KEY:-dev-vectoplan-core-service-key-change-me}"
   VECTOPLAN_CORE_MAX_DISCOVERED_CHUNKS: "${VECTOPLAN_CORE_MAX_DISCOVERED_CHUNKS:-2048}"
   VECTOPLAN_CORE_CHUNK_BATCH_SIZE: "${VECTOPLAN_CORE_CHUNK_BATCH_SIZE:-128}"
+  VECTOPLAN_CORE_MAP_CACHE_MARGIN_METERS: "${VECTOPLAN_CORE_MAP_CACHE_MARGIN_METERS:-600}"
+  VECTOPLAN_CORE_MAP_CACHE_MAX_TILES: "${VECTOPLAN_CORE_MAP_CACHE_MAX_TILES:-5000}"
+  VECTOPLAN_CORE_MAP_CACHE_DOWNLOAD_INTERVAL_MS: "${VECTOPLAN_CORE_MAP_CACHE_DOWNLOAD_INTERVAL_MS:-250}"
   VECTOPLAN_CORE_REQUIRE_INTERNAL_AUTH: "${VECTOPLAN_CORE_REQUIRE_INTERNAL_AUTH:-true}"
   VECTOPLAN_CORE_DEFAULT_CELL_SIZE_MM: "${VECTOPLAN_CORE_DEFAULT_CELL_SIZE_MM:-1000}"
   VECTOPLAN_CORE_MAX_PROJECTION_ELEMENTS: "${VECTOPLAN_CORE_MAX_PROJECTION_ELEMENTS:-100000}"
@@ -391,6 +405,7 @@ x-vectoplan-core-environment: &vectoplan-core-environment
   VECTOPLAN_CORE_TIMEOUT: "${VECTOPLAN_CORE_TIMEOUT:-120}"
 
 x-vectoplan-library-environment: &vectoplan-library-environment
+  VECTOPLAN_QS_SECRET: "${VECTOPLAN_QS_SECRET:-}"
   <<: *vectoplan-python-environment
 
   SERVICE_NAME: "vectoplan-library"
@@ -399,6 +414,7 @@ x-vectoplan-library-environment: &vectoplan-library-environment
   VECTOPLAN_SERVICE_NAME: "vectoplan-library"
 
   VECTOPLAN_LIBRARY_CONFIG: "${VECTOPLAN_LIBRARY_CONFIG:-development}"
+  VECTOPLAN_MODEL_KEY: "${VECTOPLAN_CORE_INTERNAL_API_KEY:-dev-vectoplan-core-service-key-change-me}"
   VECTOPLAN_LIBRARY_DEBUG: "${VECTOPLAN_LIBRARY_DEBUG:-true}"
   VECTOPLAN_LIBRARY_HOST: "0.0.0.0"
   VECTOPLAN_LIBRARY_PORT: "5000"
@@ -512,6 +528,7 @@ x-vectoplan-library-environment: &vectoplan-library-environment
   GUNICORN_ERRORLOG: "${VECTOPLAN_LIBRARY_GUNICORN_ERRORLOG:--}"
 
 x-vectoplan-lv-environment: &vectoplan-lv-environment
+  VECTOPLAN_QS_SECRET: "${VECTOPLAN_QS_SECRET:-}"
   <<: *vectoplan-python-environment
 
   SERVICE_NAME: "vectoplan-lv"
@@ -544,7 +561,11 @@ x-vectoplan-lv-environment: &vectoplan-lv-environment
   VECTOPLAN_LV_MAX_GAEB_EMBEDDED_ATTACHMENT_MB: "${VECTOPLAN_LV_MAX_GAEB_EMBEDDED_ATTACHMENT_MB:-50}"
   VECTOPLAN_LV_GAEB_DEFAULT_VERSION: "${VECTOPLAN_LV_GAEB_DEFAULT_VERSION:-3.3}"
 
-  VECTOPLAN_LV_LIBRARY_ENABLED: "${VECTOPLAN_LV_LIBRARY_ENABLED:-false}"
+  VECTOPLAN_LV_LIBRARY_ENABLED: "true"
+  VECTOPLAN_MODEL_KEY: "${VECTOPLAN_CORE_INTERNAL_API_KEY:-dev-vectoplan-core-service-key-change-me}"
+  VECTOPLAN_CORE_INTERNAL_URL: "http://vectoplan-core:5000"
+  VECTOPLAN_LIBRARY_INTERNAL_URL: "http://vectoplan-library:5000"
+  VECTOPLAN_MODEL_POLL_SECONDS: "60"
   VECTOPLAN_LV_DOCUMENT_ANALYSIS_ENABLED: "${VECTOPLAN_LV_DOCUMENT_ANALYSIS_ENABLED:-false}"
   VECTOPLAN_LV_NEXTCLOUD_ENABLED: "${VECTOPLAN_LV_NEXTCLOUD_ENABLED:-false}"
 
@@ -774,6 +795,8 @@ x-vectoplan-chunk-init-environment: &vectoplan-chunk-init-environment
   VECTOPLAN_CHUNK_INIT_PRINT_ENV_SUMMARY: "${VECTOPLAN_CHUNK_INIT_PRINT_ENV_SUMMARY:-true}"
 
 x-vectoplan-app-environment: &vectoplan-app-environment
+  VECTOPLAN_PLATFORM_PUBLIC_URL: "${VECTOPLAN_PLATFORM_PUBLIC_URL:-http://localhost:5200}"
+  VECTOPLAN_QS_GATEWAY: "${VECTOPLAN_QS_GATEWAY:-}"
   <<: *vectoplan-python-environment
 
   SERVICE_NAME: "vectoplan-app"
@@ -842,6 +865,8 @@ x-vectoplan-app-environment: &vectoplan-app-environment
 
   VECTOPLAN_FILECLOUD_PUBLIC_URL: "${VECTOPLAN_FILECLOUD_PUBLIC_URL:-http://localhost:5107}"
   VECTOPLAN_FILECLOUD_INTERNAL_URL: "${VECTOPLAN_FILECLOUD_INTERNAL_URL:-http://vectoplan-filecloud:5000}"
+  VECTOPLAN_MAIL_INTERNAL_URL: "${VECTOPLAN_MAIL_INTERNAL_URL:-http://vectoplan-mail:5000}"
+  VECTOPLAN_MAIL_SECRET: "${VECTOPLAN_MAIL_SECRET:-}"
   VECTOPLAN_FILECLOUD_ROUTE: "${VECTOPLAN_FILECLOUD_ROUTE:-/files}"
   VECTOPLAN_FILECLOUD_EMBED_ENABLED: "${VECTOPLAN_FILECLOUD_EMBED_ENABLED:-true}"
   VECTOPLAN_FILECLOUD_ACCESS_TICKET_SECRET: "${VECTOPLAN_FILECLOUD_ACCESS_TICKET_SECRET:-dev-vectoplan-filecloud-access-ticket-secret-change-me}"
@@ -866,6 +891,8 @@ x-vectoplan-app-environment: &vectoplan-app-environment
   VECTOPLAN_APP_CORE_PROVISION_ON_PROJECT_CREATE: "${VECTOPLAN_APP_CORE_PROVISION_ON_PROJECT_CREATE:-true}"
   VECTOPLAN_APP_CORE_PROVISIONING_REQUIRED: "${VECTOPLAN_APP_CORE_PROVISIONING_REQUIRED:-true}"
   VECTOPLAN_APP_CORE_TIMEOUT_SECONDS: "${VECTOPLAN_APP_CORE_TIMEOUT_SECONDS:-10}"
+  VECTOPLAN_SCHALL_INTERNAL_URL: "http://vectoplan-schall:5000/api/v1/schall"
+  VECTOPLAN_SCHALL_KEY: "${VECTOPLAN_SCHALL_KEY:-}"
   VECTOPLAN_APP_CORE_SERVICE_API_KEY: "${VECTOPLAN_CORE_INTERNAL_API_KEY:-dev-vectoplan-core-service-key-change-me}"
 
   # App projects request Earth. Flat is a server-controlled fallback only for
@@ -932,9 +959,9 @@ x-vectoplan-app-environment: &vectoplan-app-environment
   VECTOPLAN_APP_MAPBOX_TIMEOUT_SECONDS: "${VECTOPLAN_APP_MAPBOX_TIMEOUT_SECONDS:-4}"
   VECTOPLAN_APP_MAPBOX_PERMANENT_GEOCODING: "${VECTOPLAN_APP_MAPBOX_PERMANENT_GEOCODING:-true}"
   VECTOPLAN_APP_GEOCODING_FALLBACK_ENABLED: "${VECTOPLAN_APP_GEOCODING_FALLBACK_ENABLED:-true}"
-  VECTOPLAN_APP_GEOCODING_FALLBACK_LONGITUDE: "${VECTOPLAN_APP_GEOCODING_FALLBACK_LONGITUDE:-13.405}"
-  VECTOPLAN_APP_GEOCODING_FALLBACK_LATITUDE: "${VECTOPLAN_APP_GEOCODING_FALLBACK_LATITUDE:-52.52}"
-  VECTOPLAN_APP_GEOCODING_FALLBACK_LABEL: "${VECTOPLAN_APP_GEOCODING_FALLBACK_LABEL:-Berlin, Deutschland (Standardstandort)}"
+  VECTOPLAN_APP_GEOCODING_FALLBACK_LONGITUDE: "${VECTOPLAN_APP_GEOCODING_FALLBACK_LONGITUDE:-11.576124}"
+  VECTOPLAN_APP_GEOCODING_FALLBACK_LATITUDE: "${VECTOPLAN_APP_GEOCODING_FALLBACK_LATITUDE:-48.137154}"
+  VECTOPLAN_APP_GEOCODING_FALLBACK_LABEL: "${VECTOPLAN_APP_GEOCODING_FALLBACK_LABEL:-Marienplatz, 80331 München (Standardstandort)}"
   VECTOPLAN_APP_GEOREFERENCE_GEOCODER_ENABLED: "${VECTOPLAN_APP_GEOREFERENCE_GEOCODER_ENABLED:-true}"
   VECTOPLAN_APP_GEOREFERENCE_DISCOVER_GEOCODER: "${VECTOPLAN_APP_GEOREFERENCE_DISCOVER_GEOCODER:-true}"
   VECTOPLAN_APP_GEOREFERENCE_ALLOW_COORDINATE_SWAP: "${VECTOPLAN_APP_GEOREFERENCE_ALLOW_COORDINATE_SWAP:-false}"
@@ -950,6 +977,7 @@ x-vectoplan-app-environment: &vectoplan-app-environment
 
   GEOSERVER_ORCHESTRATOR_PUBLIC_URL: "${GEOSERVER_ORCHESTRATOR_PUBLIC_URL:-http://127.0.0.1:5109/geodaten}"
   GEOSERVER_ORCHESTRATOR_INTERNAL_URL: "${GEOSERVER_ORCHESTRATOR_INTERNAL_URL:-http://geoserver-orchestrator:8010}"
+  REALITY_PREVIEW_GEOSERVER_SERVICE_TOKEN: "${VECTOPLAN_PRODUCTION_PUBLICATION_SERVICE_TOKEN:?Set VECTOPLAN_PRODUCTION_PUBLICATION_SERVICE_TOKEN in .env}"
   GEOSERVER_INTERNAL_BASE_URL: "${GEOSERVER_INTERNAL_BASE_URL:-http://geoserver:8080/geoserver}"
   GEOSERVER_PUBLIC_BASE_URL: "${GEOSERVER_PUBLIC_BASE_URL:-http://127.0.0.1:5109/geoserver}"
 
@@ -1104,6 +1132,7 @@ services:
 
     environment:
       <<: *vectoplan-library-environment
+      VISUALIZATION_LIBRARY_SECRET: "${VISUALIZATION_LIBRARY_SECRET:-}"
 
     depends_on:
       vectoplan-library-db:
@@ -1503,6 +1532,9 @@ services:
 
     working_dir: /opt/vectoplan/services/vectoplan-editor
 
+    volumes:
+      - vectoplan-editor-render-cache:/opt/vectoplan/services/vectoplan-editor/instance/render-artifacts
+
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
@@ -1543,6 +1575,69 @@ services:
         aliases:
           - vectoplan-editor
           - server-editor
+
+  vectoplan-qs:
+    <<: *vectoplan-service-defaults
+    build:
+      context: ./services/vectoplan-qs
+    environment:
+      VECTOPLAN_QS_GATEWAY: "${VECTOPLAN_QS_GATEWAY:-}"
+      VECTOPLAN_QS_SECRET: "${VECTOPLAN_QS_SECRET:-}"
+      VECTOPLAN_QS_WIKI_KEY: "${VECTOPLAN_QS_WIKI_KEY:-}"
+      VECTOPLAN_WIKI_INTERNAL_URL: "${VECTOPLAN_WIKI_INTERNAL_URL:-http://vectoplan-wiki-orchestrator:8090}"
+      VECTOPLAN_WIKI_PUBLIC_URL: "${VECTOPLAN_WIKI_PUBLIC_URL:-http://localhost:5200/wiki}"
+      VECTOPLAN_LV_INTERNAL_URL: "${VECTOPLAN_LV_INTERNAL_URL:-http://vectoplan-lv:5000}"
+      VECTOPLAN_LIBRARY_INTERNAL_URL: "${VECTOPLAN_LIBRARY_INTERNAL_URL:-http://vectoplan-library:5000}"
+      VECTOPLAN_FILECLOUD_INTERNAL_URL: "${VECTOPLAN_FILECLOUD_INTERNAL_URL:-http://vectoplan-filecloud:5000}"
+    expose: ["5000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health',timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+    networks: [vectoplan-net]
+
+  vectoplan-mail-db:
+    <<: *vectoplan-service-defaults
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: vectoplan_mail
+      POSTGRES_USER: vectoplan_mail
+      POSTGRES_PASSWORD: "${VECTOPLAN_MAIL_DB_PASSWORD:-vectoplan_mail}"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vectoplan_mail -d vectoplan_mail -h 127.0.0.1 -p 5432"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+    volumes:
+      - vectoplan-mail-postgres-data:/var/lib/postgresql/data
+    networks: [vectoplan-net]
+
+  vectoplan-mail:
+    <<: *vectoplan-service-defaults
+    build:
+      context: ./services/vectoplan-mail
+    environment:
+      VECTOPLAN_MAIL_SECRET: "${VECTOPLAN_MAIL_SECRET:-}"
+      VECTOPLAN_MAIL_ENCRYPTION_KEY: "${VECTOPLAN_MAIL_ENCRYPTION_KEY:-}"
+      VECTOPLAN_MAIL_DATABASE_URL: "postgresql+psycopg://vectoplan_mail:${VECTOPLAN_MAIL_DB_PASSWORD:-vectoplan_mail}@vectoplan-mail-db:5432/vectoplan_mail"
+      VECTOPLAN_FILECLOUD_INTERNAL_URL: "${VECTOPLAN_FILECLOUD_INTERNAL_URL:-http://vectoplan-filecloud:5000}"
+      VECTOPLAN_MAIL_DOMAIN: "${VECTOPLAN_MAIL_DOMAIN:-vectoplan.test}"
+      VECTOPLAN_MAIL_RELAY_HOST: "${VECTOPLAN_MAIL_RELAY_HOST:-}"
+      VECTOPLAN_MAIL_RELAY_PORT: "${VECTOPLAN_MAIL_RELAY_PORT:-587}"
+      VECTOPLAN_MAIL_RELAY_USER: "${VECTOPLAN_MAIL_RELAY_USER:-}"
+      VECTOPLAN_MAIL_RELAY_PASSWORD: "${VECTOPLAN_MAIL_RELAY_PASSWORD:-}"
+    depends_on:
+      vectoplan-mail-db:
+        condition: service_healthy
+    expose: ["5000", "8025"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket, urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health',timeout=3); socket.create_connection(('127.0.0.1',8025),timeout=2).close()"]
+      interval: 10s
+      timeout: 6s
+      retries: 8
+      start_period: 15s
+    networks: [vectoplan-net]
 
   vectoplan-filecloud-db:
     <<: *vectoplan-service-defaults
@@ -1589,6 +1684,9 @@ services:
     environment:
       <<: *vectoplan-filecloud-environment
 
+    volumes:
+      - "${VECTOPLAN_FILECLOUD_STORAGE_MOUNT:-vectoplan-filecloud-storage}:/ablage"
+
     depends_on:
       vectoplan-filecloud-db:
         condition: service_healthy
@@ -1623,6 +1721,53 @@ services:
           - vectoplan-filecloud
           - server-filecloud
 
+  vectoplan-automatic-plan:
+    <<: *vectoplan-service-defaults
+    build:
+      context: ./services/vectoplan-automatic-plan
+    networks:
+      vectoplan-net:
+        aliases: [vectoplan-automatic-plan]
+
+  vectoplan-visualization-db:
+    <<: *vectoplan-service-defaults
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: visualization
+      POSTGRES_USER: visualization
+      POSTGRES_PASSWORD: "${VISUALIZATION_DB_PASSWORD:-visualization}"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U visualization -d visualization -h 127.0.0.1 -p 5432"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+    volumes:
+      - vectoplan-visualization-db-data:/var/lib/postgresql/data
+    networks: [vectoplan-net]
+
+  vectoplan-visualization:
+    <<: *vectoplan-service-defaults
+    build:
+      context: ./services/vectoplan-visualization
+    environment:
+      VISUALIZATION_DATABASE_URL: "postgresql+psycopg://visualization:${VISUALIZATION_DB_PASSWORD:-visualization}@vectoplan-visualization-db:5432/visualization"
+      VISUALIZATION_CAD_SECRET: "${VISUALIZATION_CAD_SECRET:-}"
+      VISUALIZATION_WORKER_SECRET: "${VISUALIZATION_WORKER_SECRET:-}"
+      VECTOPLAN_FILECLOUD_INTERNAL_URL: "http://vectoplan-filecloud:5000"
+    ports:
+      - "127.0.0.1:${VISUALIZATION_PORT:-5112}:5000"
+    volumes:
+      - vectoplan-visualization-data:/data
+    depends_on:
+      vectoplan-visualization-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD","python","-c","from urllib.request import urlopen; urlopen('http://127.0.0.1:5000/health/ready',timeout=4)"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+    networks: [vectoplan-net]
+
   vectoplan-cad:
     <<: *vectoplan-service-defaults
 
@@ -1634,6 +1779,9 @@ services:
 
     environment:
       <<: *vectoplan-cad-environment
+      VISUALIZATION_INTERNAL_URL: http://vectoplan-visualization:5000
+      VISUALIZATION_LIBRARY_SECRET: "${VISUALIZATION_LIBRARY_SECRET:-}"
+      VISUALIZATION_CAD_SECRET: "${VISUALIZATION_CAD_SECRET:-}"
 
     depends_on:
       vectoplan-core:
@@ -1706,6 +1854,19 @@ services:
         aliases:
           - vectoplan-energie
           - server-energie
+
+  vectoplan-schall:
+    <<: *vectoplan-service-defaults
+    build:
+      context: ./services/vectoplan-schall
+      additional_contexts:
+        cad_source: ./services/vectoplan-cad/static/cad
+    environment:
+      VECTOPLAN_FILECLOUD_INTERNAL_URL: "${VECTOPLAN_FILECLOUD_INTERNAL_URL:-http://vectoplan-filecloud:5000}"
+      VECTOPLAN_SCHALL_KEY: "${VECTOPLAN_SCHALL_KEY:-}"
+    networks:
+      vectoplan-net:
+        aliases: [vectoplan-schall]
 
   vectoplan-statik:
     <<: *vectoplan-service-defaults
@@ -1795,6 +1956,26 @@ services:
         aliases:
           - vectoplan-core-init
 
+  vectoplan-converter:
+    <<: *vectoplan-service-defaults
+    build:
+      context: ./services/vectoplan-converter
+      dockerfile: Dockerfile
+      target: runtime
+    environment:
+      VECTOPLAN_CONVERTER_CONFIG: production
+      VECTOPLAN_CONVERTER_REQUIRE_API_KEY: "true"
+      VECTOPLAN_CONVERTER_API_KEY: "${VECTOPLAN_CONVERTER_API_KEY:-dev-vectoplan-converter-key-change-me}"
+      VECTOPLAN_CONVERTER_STORAGE_ROOT: /var/lib/vectoplan-converter
+    expose:
+      - "5000"
+    volumes:
+      - vectoplan-converter-storage:/var/lib/vectoplan-converter
+    networks:
+      vectoplan-net:
+        aliases:
+          - vectoplan-converter
+
   vectoplan-core:
     <<: *vectoplan-service-defaults
     build:
@@ -1804,6 +1985,8 @@ services:
     working_dir: /opt/vectoplan/services/vectoplan-core
     environment:
       <<: *vectoplan-core-environment
+      VECTOPLAN_CORE_CONVERTER_INTERNAL_URL: http://vectoplan-converter:5000
+      VECTOPLAN_CORE_CONVERTER_API_KEY: "${VECTOPLAN_CONVERTER_API_KEY:-dev-vectoplan-converter-key-change-me}"
     depends_on:
       vectoplan-core-db:
         condition: service_healthy
@@ -1836,6 +2019,26 @@ services:
         aliases:
           - vectoplan-core
           - server-core
+
+  vectoplan-map-cache-worker:
+    <<: *vectoplan-service-defaults
+    build:
+      context: ./services/vectoplan-core
+      dockerfile: Dockerfile
+      target: runtime
+    working_dir: /opt/vectoplan/services/vectoplan-core
+    environment:
+      <<: *vectoplan-core-environment
+    command: ["python", "scripts/map_cache_worker.py"]
+    depends_on:
+      vectoplan-core:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+    volumes:
+      - vectoplan-core-storage:/var/lib/vectoplan-core/storage
+    networks:
+      - vectoplan-net
 
   vectoplan-app-db:
     <<: *vectoplan-service-defaults
@@ -1954,6 +2157,8 @@ services:
         aliases:
           - vectoplan-app
           - server-app
+      # Read pinned Reality artifacts from the GeoServer catalog.
+      vectoplan: {}
 
   vectoplan-app-reconcile-chunk:
     <<: *vectoplan-init-service-defaults
@@ -2012,6 +2217,8 @@ services:
       HOST: "0.0.0.0"
       OPENLAYER_PORT: "8090"
       LOG_LEVEL: "${OPENLAYER_LOG_LEVEL:-INFO}"
+      VECTOPLAN_CORE_INTERNAL_URL: "http://vectoplan-core:5000"
+      VECTOPLAN_CORE_INTERNAL_API_KEY: "${VECTOPLAN_CORE_INTERNAL_API_KEY:-dev-vectoplan-core-service-key-change-me}"
 
       OPENLAYER_PUBLIC_URL: "${OPENLAYER_PUBLIC_URL:-http://localhost:5190}"
       OPENLAYER_PUBLIC_BASE_URL: "${OPENLAYER_PUBLIC_BASE_URL:-http://localhost:5190}"
@@ -2034,9 +2241,9 @@ services:
       MAPBOX_TOKEN: "${MAPBOX_ACCESS_TOKEN:-${VECTOPLAN_MAPBOX_TOKEN:-${MAPBOX_TOKEN:-}}}"
       VECTOPLAN_MAPBOX_TOKEN: "${MAPBOX_ACCESS_TOKEN:-${VECTOPLAN_MAPBOX_TOKEN:-${MAPBOX_TOKEN:-}}}"
       MAPBOX_STYLE_URL: "${MAPBOX_STYLE_URL:-}"
-      MAPBOX_DEFAULT_STYLE: "${OPENLAYER_MAP_STYLE:-mapbox/light-v11}"
-      DEFAULT_LON: "${VECTOPLAN_APP_GEOCODING_FALLBACK_LONGITUDE:-13.405}"
-      DEFAULT_LAT: "${VECTOPLAN_APP_GEOCODING_FALLBACK_LATITUDE:-52.52}"
+      MAPBOX_DEFAULT_STYLE: "${OPENLAYER_MAP_STYLE:-openfreemap/positron}"
+      DEFAULT_LON: "${VECTOPLAN_APP_GEOCODING_FALLBACK_LONGITUDE:-11.576124}"
+      DEFAULT_LAT: "${VECTOPLAN_APP_GEOCODING_FALLBACK_LATITUDE:-48.137154}"
       ENABLE_WHEEL_ZOOM: "${OPENLAYER_ENABLE_WHEEL_ZOOM:-true}"
       DISABLE_SCROLL: "${OPENLAYER_DISABLE_SCROLL:-false}"
 
@@ -2072,9 +2279,15 @@ services:
           - server-openlayer
 
 volumes:
+  vectoplan-visualization-db-data:
+  vectoplan-visualization-data:
+  vectoplan-editor-render-cache:
+  vectoplan-converter-storage:
   vectoplan-language-data:
   vectoplan-library-postgres-data:
+  vectoplan-mail-postgres-data:
   vectoplan-filecloud-postgres-data:
+  vectoplan-filecloud-storage:
   vectoplan-chunk-postgres-data:
   vectoplan-chunk-terrain-cache:
   vectoplan-lv-postgres-data:
