@@ -47,7 +47,9 @@ def sources():
         key = row["id"]
         if key in design["masonry"]:
             assert not row.get("nonBearing")
-            products[key] = dict(design["masonry"][key], **{k: row[k] for k in (
+            stamp = hashlib.sha256(json.dumps([row, design["masonry"][key]], sort_keys=True,
+                                              allow_nan=False).encode()).hexdigest()[:24]
+            products[key] = dict(design["masonry"][key], productRevision=stamp, **{k: row[k] for k in (
                 "name", "width_mm", "family", "rdk", "weight_kn_m3", "source", "role") if k in row})
     assert products.keys() == design["masonry"].keys()
     yield SERVICES / "vectoplan-statik/src/projects/library_products.py", (

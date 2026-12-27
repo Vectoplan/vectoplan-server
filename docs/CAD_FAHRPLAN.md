@@ -8,6 +8,12 @@ Die folgenden Arbeitspakete sind Vorschläge. Der Abschnitt „Ausgangslage“ b
 
 ## Orientierung
 
+**Ergänzung vom 25. Dezember 2026.** Für den realisierten Arbeitsbereich gilt die
+[Entwicklungsübergabe Modellieren 04.01–04.11](../services/vectoplan-cad/docs/04_MODELLIEREN.md).
+Die Nummern dieser Werkzeugpakete sind unabhängig von der Gliederung dieses
+Entwurfs. Der [Systemstand für Chat 00](CHAT_00_SYSTEMSTAND.md) trennt vorhandene
+Funktionen, geprüfte Abläufe und offene Integration.
+
 - [Produkt und Ausgangslage](#1-produkt-und-ausgangslage)
 - [Reihenfolge und Freigaben](#2-reihenfolge-und-freigaben)
 - [Ein Musterprojekt mit überprüfbaren Maßen](#3-ein-musterprojekt-mit-überprüfbaren-maßen)
