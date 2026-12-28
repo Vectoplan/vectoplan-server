@@ -207,6 +207,7 @@ x-vectoplan-editor-environment: &vectoplan-editor-environment
   VECTOPLAN_EDITOR_LIBRARY_SERVICE_INTERNAL_URL: "${VECTOPLAN_EDITOR_LIBRARY_SERVICE_INTERNAL_URL:-http://vectoplan-library:5000}"
   VECTOPLAN_LIBRARY_PUBLIC_BASE_URL: "${VECTOPLAN_LIBRARY_PUBLIC_BASE_URL:-${VECTOPLAN_LIBRARY_PUBLIC_URL:-http://localhost:5101}}"
   VECTOPLAN_EDITOR_CAD_SERVICE_INTERNAL_URL: "${VECTOPLAN_EDITOR_CAD_SERVICE_INTERNAL_URL:-http://vectoplan-cad:5000}"
+  VECTOPLAN_EDITOR_AUTOMATIC_PLAN_INTERNAL_URL: "${VECTOPLAN_EDITOR_AUTOMATIC_PLAN_INTERNAL_URL:-http://vectoplan-automatic-plan:5000}"
   VECTOPLAN_EDITOR_CHUNK_SERVICE_INTERNAL_URL: "${VECTOPLAN_EDITOR_CHUNK_SERVICE_INTERNAL_URL:-http://vectoplan-chunk:5000}"
 
   # Editor -> Chunk uses a service identity. Browser identities are never used
@@ -308,6 +309,8 @@ x-vectoplan-cad-environment: &vectoplan-cad-environment
   VECTOPLAN_CAD_CORE_PUBLIC_URL: "${VECTOPLAN_CAD_CORE_PUBLIC_URL:-http://localhost:5106}"
   VECTOPLAN_CAD_CORE_SERVICE_API_KEY: "${VECTOPLAN_CORE_INTERNAL_API_KEY:-dev-vectoplan-core-service-key-change-me}"
   VECTOPLAN_CAD_CORE_TIMEOUT_SECONDS: "${VECTOPLAN_CAD_CORE_TIMEOUT_SECONDS:-45}"
+  VECTOPLAN_CAD_AUTOMATIC_PLAN_INTERNAL_URL: "${VECTOPLAN_CAD_AUTOMATIC_PLAN_INTERNAL_URL:-http://vectoplan-automatic-plan:5000}"
+  VECTOPLAN_CAD_OPENLAYER_INTERNAL_URL: "${VECTOPLAN_CAD_OPENLAYER_INTERNAL_URL:-${OPENLAYER_INTERNAL_URL:-http://openlayer:8090}}"
   VECTOPLAN_CAD_OPENLAYER_PUBLIC_URL: "${VECTOPLAN_CAD_OPENLAYER_PUBLIC_URL:-${OPENLAYER_PUBLIC_URL:-http://localhost:5190}}"
   VECTOPLAN_CAD_LIBRARY_INTERNAL_URL: "${VECTOPLAN_CAD_LIBRARY_INTERNAL_URL:-http://vectoplan-library:5000}"
   VECTOPLAN_CAD_LIBRARY_PUBLIC_URL: "${VECTOPLAN_LIBRARY_PUBLIC_URL:-http://localhost:5101}"
@@ -796,6 +799,7 @@ x-vectoplan-chunk-init-environment: &vectoplan-chunk-init-environment
 
 x-vectoplan-app-environment: &vectoplan-app-environment
   VECTOPLAN_PLATFORM_PUBLIC_URL: "${VECTOPLAN_PLATFORM_PUBLIC_URL:-http://localhost:5200}"
+  VECTOPLAN_QS_INTERNAL_URL: "${VECTOPLAN_QS_INTERNAL_URL:-http://vectoplan-qs:5000}"
   VECTOPLAN_QS_GATEWAY: "${VECTOPLAN_QS_GATEWAY:-}"
   <<: *vectoplan-python-environment
 
@@ -891,6 +895,8 @@ x-vectoplan-app-environment: &vectoplan-app-environment
   VECTOPLAN_APP_CORE_PROVISION_ON_PROJECT_CREATE: "${VECTOPLAN_APP_CORE_PROVISION_ON_PROJECT_CREATE:-true}"
   VECTOPLAN_APP_CORE_PROVISIONING_REQUIRED: "${VECTOPLAN_APP_CORE_PROVISIONING_REQUIRED:-true}"
   VECTOPLAN_APP_CORE_TIMEOUT_SECONDS: "${VECTOPLAN_APP_CORE_TIMEOUT_SECONDS:-10}"
+  VECTOPLAN_STATIK_INTERNAL_URL: "http://vectoplan-statik:5000/api/v1/statik"
+  VECTOPLAN_ENERGIE_INTERNAL_URL: "http://vectoplan-energie:5000/api/v1/energie"
   VECTOPLAN_SCHALL_INTERNAL_URL: "http://vectoplan-schall:5000/api/v1/schall"
   VECTOPLAN_SCHALL_KEY: "${VECTOPLAN_SCHALL_KEY:-}"
   VECTOPLAN_APP_CORE_SERVICE_API_KEY: "${VECTOPLAN_CORE_INTERNAL_API_KEY:-dev-vectoplan-core-service-key-change-me}"
@@ -907,6 +913,9 @@ x-vectoplan-app-environment: &vectoplan-app-environment
   VECTOPLAN_APP_DEFAULT_EARTH_HEIGHT: "${VECTOPLAN_APP_DEFAULT_EARTH_HEIGHT:-0.0}"
   VECTOPLAN_APP_CHUNK_FALLBACK_ERROR_CODES: "${VECTOPLAN_APP_CHUNK_FALLBACK_ERROR_CODES:-coordinates_unavailable,earth_reference_missing,earth_reference_required,earth_reference_incomplete,earth_reference_invalid,earth_reference_not_available,invalid_earth_reference,project_coordinates_unavailable,unsupported_coordinate_reference}"
 
+  # This stack runs its reconciliation job only at startup. Finish the
+  # post-commit Chunk and Core setup before returning a new editor project.
+  VECTOPLAN_APP_WAIT_FOR_WORKSPACE: "${VECTOPLAN_APP_WAIT_FOR_WORKSPACE:-true}"
   VECTOPLAN_APP_CHUNK_PROVISION_ON_PROJECT_CREATE: "${VECTOPLAN_APP_CHUNK_PROVISION_ON_PROJECT_CREATE:-true}"
   VECTOPLAN_APP_CHUNK_PROVISIONING_REQUIRED: "${VECTOPLAN_APP_CHUNK_PROVISIONING_REQUIRED:-true}"
   VECTOPLAN_CHUNK_PROVISION_ON_PROJECT_CREATE: "${VECTOPLAN_CHUNK_PROVISION_ON_PROJECT_CREATE:-true}"
@@ -1595,7 +1604,7 @@ services:
       interval: 10s
       timeout: 5s
       retries: 8
-    networks: [vectoplan-net]
+    networks: [vectoplan-net, vectoplan-shared]
 
   vectoplan-mail-db:
     <<: *vectoplan-service-defaults
@@ -1784,6 +1793,8 @@ services:
       VISUALIZATION_CAD_SECRET: "${VISUALIZATION_CAD_SECRET:-}"
 
     depends_on:
+      vectoplan-automatic-plan:
+        condition: service_healthy
       vectoplan-core:
         condition: service_healthy
       vectoplan-library:
@@ -1879,6 +1890,10 @@ services:
 
     environment:
       <<: *vectoplan-statik-environment
+      VECTOPLAN_STATIK_CACHE_DIR: /var/cache/vectoplan-statik
+
+    volumes:
+      - vectoplan-statik-cache:/var/cache/vectoplan-statik
 
     ports:
       - "${VECTOPLAN_HOST_BIND:-127.0.0.1}:${VECTOPLAN_STATIK_PUBLIC_PORT:-5111}:5000"
@@ -2279,6 +2294,7 @@ services:
           - server-openlayer
 
 volumes:
+  vectoplan-statik-cache:
   vectoplan-visualization-db-data:
   vectoplan-visualization-data:
   vectoplan-editor-render-cache:
